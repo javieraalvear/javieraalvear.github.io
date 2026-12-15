@@ -229,6 +229,7 @@ body { margin: 0; background: #0d0d0c; }
 .ja-object.is-dragging { z-index: 10; cursor: grabbing; }
 .ja-object model-viewer {
   width: 100%;
+  height: auto; /* el visor trae un alto fijo de 150px */
   aspect-ratio: 4/3;
   --poster-color: transparent;
 }
@@ -323,7 +324,7 @@ body { margin: 0; background: #0d0d0c; }
   .ja-archive__label h1 { font-size: 1.5rem; }
   .ja-archive__pin { width: 40px; top: -11px; }
 
-  .ja-nav { top: 5vw; right: 4vw; gap: 1rem; font-size: 0.6rem; }
+  .ja-nav { top: 4vw; right: 4vw; flex-direction: column; align-items: flex-end; gap: 0.6rem; font-size: 0.6rem; }
 
   .ja-card { width: 60vw; padding: 0.65rem 0.9rem; }
   .ja-card.is-minimized { padding-top: 0.4rem; padding-bottom: 0.4rem; }
