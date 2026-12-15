@@ -1,0 +1,343 @@
+/* ============================================================
+   Javiera Alvear S. — estilos compartidos del sitio
+   Usado por: index.html (inicio) y perfil/index.html
+   El collage ocupa exactamente la pantalla (sin scroll en escritorio)
+   y escala hasta pantallas de 2560 × 1600.
+   ============================================================ */
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #0d0d0c; }
+
+.ja-archive {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 620px;
+  background: #0d0d0c;
+  color: #1a1a1a;
+  font-family: "Newsreader", serif;
+  overflow: hidden;
+}
+
+.ja-archive__portrait {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(180deg, rgba(10,10,9,0.15) 0%, rgba(10,10,9,0.65) 100%),
+    url("../../about/assets/images/arananeg-cuadrado.png");
+  background-size: cover;
+  background-position: center 20%;
+  filter: grayscale(0.6) contrast(1.05);
+}
+
+.ja-archive__thread {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+.ja-archive__thread path {
+  stroke: #b3261e;
+  stroke-width: 1.5;
+  fill: none;
+  opacity: 0.75;
+}
+
+/* ===== Etiqueta / logotipo, tipo tag prendido con un pin ===== */
+.ja-archive__label {
+  position: absolute;
+  top: 6%;
+  left: 6%;
+  z-index: 3;
+  background: #cef8a2;
+  color: #480052;
+  padding: 1.1rem 1.6rem;
+  transform: rotate(-4deg);
+  box-shadow: 3px 4px 10px rgba(0,0,0,0.4);
+  font-family: "Newsreader", serif;
+  font-style: italic;
+  font-weight: 500;
+  transition: filter 0.35s ease;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.ja-archive__label:hover { filter: invert(1); }
+.ja-archive__label:hover h1 { font-family: "UnifrakturMaguntia", serif; }
+.ja-archive__label.is-dragging {
+  z-index: 10;
+  cursor: grabbing;
+  mix-blend-mode: difference;
+}
+.ja-archive__label h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 2.6vw, 3.4rem);
+  line-height: 1;
+}
+.ja-archive__label span {
+  display: block;
+  font-family: "IBM Plex Mono", monospace;
+  font-style: normal;
+  font-size: clamp(0.65rem, 0.55vw, 0.9rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 0.4rem;
+  color: #480052;
+  opacity: 0.75;
+}
+.ja-archive__pin {
+  position: absolute;
+  top: -22px;
+  left: 44%;
+  width: 34px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.55));
+  pointer-events: none;
+}
+
+/* ===== Navegación (arriba a la derecha) ===== */
+.ja-nav {
+  position: absolute;
+  top: 6%;
+  right: 6%;
+  z-index: 4;
+  display: flex;
+  align-items: baseline;
+  gap: 1.6rem;
+  margin: 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 500;
+  font-size: clamp(0.75rem, 0.6vw, 1rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.ja-nav a,
+.ja-nav__current {
+  color: #cef8a2;
+  text-decoration: none;
+  border-bottom: 1px solid #b3261e;
+  padding-bottom: 0.3rem;
+}
+.ja-nav a { opacity: 0.75; transition: opacity 0.2s ease; }
+.ja-nav a:hover,
+.ja-nav a:focus-visible { opacity: 1; }
+.ja-nav__current { margin: 0; font: inherit; }
+
+/* ===== Piezas de archivo (cards) ===== */
+.ja-card {
+  position: absolute;
+  z-index: 3;
+  background: #480052;
+  color: #cef8a2;
+  padding: 1.1rem 1.3rem;
+  width: clamp(230px, 15vw, 380px);
+  box-shadow: 4px 6px 14px rgba(0,0,0,0.45);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: padding 0.3s ease;
+}
+.ja-card.is-dragging {
+  z-index: 10;
+  cursor: grabbing;
+  box-shadow: 6px 10px 22px rgba(0,0,0,0.55);
+}
+.ja-card.is-minimized { padding-top: 0.55rem; padding-bottom: 0.55rem; }
+.ja-card__eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: clamp(0.56rem, 0.45vw, 0.75rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #cef8a2;
+  margin: 0 0 0.4rem;
+  padding-right: 1.1rem;
+}
+.ja-card.is-minimized .ja-card__eyebrow { margin-bottom: 0; }
+.ja-card p, .ja-card li {
+  font-size: clamp(0.92rem, 0.72vw, 1.2rem);
+  line-height: 1.45;
+  margin: 0;
+}
+.ja-card a { color: #cef8a2; }
+
+.ja-card__toggle {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  width: 7px;
+  height: 7px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0.55;
+}
+.ja-card__toggle:hover { opacity: 1; }
+
+.ja-card__body {
+  overflow: hidden;
+  opacity: 1;
+  transition: max-height 0.35s ease, opacity 0.25s ease;
+}
+.ja-card.is-minimized .ja-card__body { opacity: 0; }
+
+
+/* Lista numerada 01, 02… (Intereses) */
+.ja-card .ja-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: ja;
+}
+.ja-card .ja-list li {
+  counter-increment: ja;
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.15rem 0;
+  border-top: 1px solid rgba(206,248,162,0.18);
+}
+.ja-card .ja-list li:first-child { border-top: none; }
+.ja-card .ja-list li::before {
+  content: counter(ja, decimal-leading-zero);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7em;
+  opacity: 0.6;
+  padding-top: 0.2em;
+}
+
+/* posición + rotación + recorte de cada card (página Perfil) */
+.ja-card--ticket   { top: 24%; left: 7%;  transform: rotate(-3deg); clip-path: polygon(0 8%,100% 0,100% 92%,0 100%); }
+.ja-card--torn     { top: 20%; left: 60%; transform: rotate(-2deg); }
+.ja-card--polaroid { top: 54%; left: 12%; transform: rotate(4deg); }
+.ja-card--tag      { top: 46%; left: 64%; transform: rotate(-5deg); width: clamp(280px, 18vw, 440px); }
+
+/* ===== Objeto: model-viewer suelto, arrastrable ===== */
+.ja-object {
+  position: absolute;
+  top: 4%;
+  left: 20%;
+  width: clamp(560px, 58vw, 1500px);
+  z-index: 3;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.ja-object.is-dragging { z-index: 10; cursor: grabbing; }
+.ja-object model-viewer {
+  width: 100%;
+  aspect-ratio: 4/3;
+  --poster-color: transparent;
+}
+
+/* ===== Alfiler: imagen suelta, arrastrable, redimensionable y rotable ===== */
+.ja-pin {
+  position: absolute;
+  top: 56%;
+  left: 44%;
+  width: clamp(220px, 17vw, 440px);
+  z-index: 3;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.ja-pin.is-dragging { z-index: 10; cursor: grabbing; }
+.ja-pin img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(3px 5px 10px rgba(0,0,0,0.5));
+}
+.ja-pin__resize {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  touch-action: none;
+}
+.ja-pin__resize::before {
+  content: "";
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid rgba(255,255,255,0.6);
+  border-bottom: 2px solid rgba(255,255,255,0.6);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.ja-pin:hover .ja-pin__resize::before,
+.ja-pin.is-resizing .ja-pin__resize::before,
+.ja-pin.is-dragging .ja-pin__resize::before { opacity: 1; }
+.ja-pin__resize:hover::before { border-color: #fff; }
+
+.ja-pin__rotate {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.6);
+  cursor: grab;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.ja-pin__rotate::before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 8px;
+  background: rgba(255,255,255,0.6);
+  transform: translateX(-50%);
+}
+.ja-pin:hover .ja-pin__rotate,
+.ja-pin.is-rotating .ja-pin__rotate,
+.ja-pin.is-dragging .ja-pin__rotate { opacity: 1; }
+.ja-pin__rotate:hover { border-color: #fff; }
+
+/* ===== Celular: el collage sigue la proporción del retrato y se recorre con scroll ===== */
+@media (max-width: 900px) {
+  .ja-archive { height: auto; min-height: 0; aspect-ratio: 941 / 1672; }
+  .ja-archive--perfil { aspect-ratio: auto; height: 236vw; }
+  .ja-archive__portrait {
+    inset: auto;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 941 / 1672;
+    background-position: center top;
+  }
+  .ja-archive__label { top: 2vw; left: 4vw; padding: 0.7rem 1rem; }
+  .ja-archive__label h1 { font-size: 1.5rem; }
+  .ja-archive__pin { width: 40px; top: -11px; }
+
+  .ja-nav { top: 5vw; right: 4vw; gap: 1rem; font-size: 0.6rem; }
+
+  .ja-card { width: 60vw; padding: 0.65rem 0.9rem; }
+  .ja-card.is-minimized { padding-top: 0.4rem; padding-bottom: 0.4rem; }
+  .ja-card__eyebrow { font-size: 0.52rem; margin-bottom: 0.25rem; }
+  .ja-card p, .ja-card li { font-size: 0.72rem; line-height: 1.3; }
+  .ja-card__toggle { width: 6px; height: 6px; top: 0.5rem; right: 0.55rem; }
+
+  .ja-card--ticket   { top: 30vw;  left: 4vw;  width: 60vw; }
+  .ja-card--torn     { top: 60vw;  left: 30vw; width: 66vw; }
+  .ja-card--polaroid { top: 100vw; left: 4vw;  width: 70vw; }
+  .ja-card--tag      { top: 150vw; left: 4vw;  width: 92vw; }
+
+  .ja-object { top: 30vw; left: 0; width: 100vw; }
+  .ja-pin    { top: 110vw; left: 30vw; width: 55vw; }
+  .ja-pin__resize { width: 14px; height: 14px; }
+  .ja-pin__resize::before, .ja-pin__rotate { opacity: 1; }
+}
