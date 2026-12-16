@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contribución — Javiera Alvear, Matías Pezoa y Felipe Roa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="contribucion.css">
+</head>
+<body>
+  <!-- Para conectar una frase con el mapa:
+       <mark data-tema="Nombre del tema">frase</mark>
+       El tema debe llamarse igual que en referencias.csv.
+       Los párrafos con class="pendiente" son fragmentos sin terminar. -->
+
+  <svg class="hilo" aria-hidden="true"><path></path></svg>
+
+  <main class="ensayo">
+    <nav class="nav" aria-label="Secciones"><a href="../">Inicio</a><a href="../perfil/">Perfil</a></nav>
+
+    <header>
+      <h1>Contribución</h1>
+      <p class="estado">Borrador</p>
+    </header>
+
+    <blockquote>
+      <p><mark data-tema="Ley de IA y permisología">“Todo chileno que quiera innovar con IA lo podrá hacer sin pasar por ningún tipo de permisología. Ese es el punto clave, el corazón de la ley”</mark>, señala la ministra de Ciencia, Tecnología, Conocimiento e Innovación Ximena Lincolao.</p>
+    </blockquote>
+
+    <p>Se ha catalogado esta premisa como <mark data-tema="Tecnooptimismo">“tecnooptimismo”, donde pasamos por alto condiciones de seguridad, integridad académica, juicios de valor</mark>, y cientos de posibilidades que probablemente aún desconocemos que podrían detonar el uso de herramientas de inteligencia artificial asociada a políticas públicas o academia.</p>
+
+    <p>En Chile, <mark data-tema="Universidad en Chile">el sistema universitario es reconocido por ser estructurado en su formación profesional, asegurar calidad, diversificar las instituciones, contribuir al país en materia de investigación y producción intelectual</mark>. Aun así, el estudiante universitario actual podría describirse como una persona que ha crecido rodeada de tecnología, pero que no necesariamente comprende cómo funciona y tampoco demuestra interés en avanzar a un dominio absoluto, sino sólo funcional. <mark data-tema="Nativos digitales">Los “nativos digitales” se reducen a personas que interactúan con la tecnología, que entienden la interfaz, pero esa experiencia no se traduce en tener un conocimiento tecnológico, ni ser críticos o autónomos en su uso.</mark></p>
+
+    <p>A diferencia de otros estudiantes universitarios, al estudiante de diseño contemporáneo se le exige saber sobre marketing, administración, emprendimiento, sostenibilidad, gestión de proyectos, estrategia de negocios, además con la base de esteticidad y funcionalidad. A partir de ello surgen dos tópicos: <mark data-tema="Enseñanza del diseño">la interdisciplinariedad que diluye la relevancia disciplinar del diseño y la dispersión curricular que hace acumular conocimientos con oportunidades poco realistas en un mercado laboral</mark>; esto podría suponer y apoyar el mal entendimiento de la disciplina con conocimientos superficiales y poco relevantes para el resto.</p>
+
+    <p>Con la incorporación de IAG como herramienta, definitivamente está cambiando la relación con el conocimiento, el esfuerzo y la producción creativa; justamente esto último es lo que se confunde: <mark data-tema="Producir o conocer">la capacidad de producción versus el desarrollar conocimiento.</mark></p>
+
+    <p>El estudiante de diseño recurre a herramientas de inteligencia artificial generativa donde <mark data-tema="Proceso proyectual e IAG">quedan postergadas acciones propias de carreras proyectuales como lo son el proceso y capacidad de iterar, exponer fricciones, equivocarse, explorar, reformular, contradecirse, sostener.</mark> Reformular pensamientos, formulación de problemas, experimentaciones materiales, tomas de decisiones, reflexiones desde vivencias personales, etc. Como docentes de esta disciplina, nos cuestionamos desde dónde viene la inquietud, cuál fue la instrucción para obtener resultados, qué herramientas se utilizaron en el proceso, por qué dejaron de bocetear o materializar preliminarmente una propuesta, por qué dejó de observar las referencias que le fueron presentadas, por qué decide delegar tareas a una IAG que carece de sensibilidad y experimentación que contribuían distintivamente al proceso proyectual de diseño.</p>
+
+    <p class="pendiente">Antes, si una clase de taller consistía en hacer correcciones sobre una […]</p>
+    <p class="pendiente">[…] a un algoritmo que posiblemente no tiene la capacidad de sensibilizar a escenarios desde la imagen, […]</p>
+    <p class="pendiente">[…] es utilizado para optimizar tiempos, obtener resultados fidedignos, ser más convincente o innovador al momento de plantear un posible resultado.</p>
+
+    <section class="capas" aria-labelledby="capas-titulo">
+      <h2 id="capas-titulo">Cartografía por capas</h2>
+      <p>Acompañamiento de diseño con IAG: de los actores al núcleo de la tesis (MEDIAG).</p>
+      <p>Situación por documentar: un estudiante decide cómo incorporar IAG a un encargo de moda, gráfico o digital, antes de su entrega. La disposición por capas distingue planos de análisis; no representa una cadena causal demostrada.</p>
+
+      <div class="capas__cuerpo">
+        <article class="paso" data-paso="1">
+          <h3>01 Actores</h3>
+          <p>Quiénes intervienen en el episodio de decisión.</p>
+          <ul class="lista">
+          <li><button type="button" data-nodo="estudiante"><i class="punto lima"></i><strong>Estudiante de diseño</strong> <span>Usuario</span></button></li>
+          <li><button type="button" data-nodo="docente"><i class="punto azul"></i><strong>Docente del taller</strong> <span>Operador</span></button></li>
+          <li><button type="button" data-nodo="escuela"><i class="punto negro"></i><strong>Escuela o carrera</strong> <span>Cliente</span></button></li>
+          <li><button type="button" data-nodo="comite"><i class="punto rojo"></i><strong>Comité de ética</strong> <span>Regulador</span></button></li>
+          <li><button type="button" data-nodo="ti"><i class="punto gris"></i><strong>TI de la escuela</strong> <span>Mantenedor y proveedor</span></button></li>
+          <li><button type="button" data-nodo="comision"><i class="punto ambar"></i><strong>Comisión evaluadora</strong> <span>Afectado</span></button></li>
+          </ul>
+        </article>
+
+        <article class="paso" data-paso="2">
+          <h3>02 Marco institucional [O]</h3>
+          <p>Cómo legislan las universidades sobre IAG, a nivel general, no disciplinar. Junto a cada una, su orientación declarativa.</p>
+          <ul class="lista">
+          <li><button type="button" data-nodo="vacio"><strong>Vacío que esta tesis releva [V]</strong> <span>Ninguna política distingue el trabajo proyectual (diseño, moda, arquitectura) de otra producción académica.</span></button></li>
+          </ul>
+          <ul class="lista">
+          <li><button type="button" data-nodo="uch"><i class="punto azul"></i><strong>UCH · UTEM · UV</strong> <span>Sin declarar: sin sanción / expulsión. Racionalismo e industria</span></button></li>
+          <li><button type="button" data-nodo="pucv"><i class="punto azul"></i><strong>PUCV</strong> <span>Sin declarar: falta. Observación y poesía (Alberto Cruz)</span></button></li>
+          <li><button type="button" data-nodo="utfsm"><i class="punto ambar"></i><strong>UTFSM</strong> <span>Sin reglas de declaración. Tecnocientífica</span></button></li>
+          <li><button type="button" data-nodo="puc"><i class="punto rojo"></i><strong>PUC</strong> <span>Sin autorización: fraude. Diseño integral y estratégico</span></button></li>
+          <li><button type="button" data-nodo="uai"><i class="punto rojo"></i><strong>UAI</strong> <span>Sin cita / autorización: infracción. Tecnocientífica comercial</span></button></li>
+          <li><button type="button" data-nodo="udd"><i class="punto rojo"></i><strong>UDD</strong> <span>Sin autorización: infracción. Sin cita: falta grave. Mercado e innovación</span></button></li>
+          <li><button type="button" data-nodo="uct"><i class="punto rojo"></i><strong>UCT</strong> <span>Sin cita: falta grave. Artesanía</span></button></li>
+          <li><button type="button" data-nodo="utal"><i class="punto gris"></i><strong>UTAL</strong> <span>No vigente. Territorio / diseño local</span></button></li>
+          <li><button type="button" data-nodo="ubb"><i class="punto gris"></i><strong>UBB</strong> <span>No vigente. Materia situada (madera)</span></button></li>
+          <li><button type="button" data-nodo="udp"><i class="punto gris"></i><strong>UDP</strong> <span>No vigente (2026–2030). Crítica y cultura visual</span></button></li>
+          </ul>
+          <p class="clave">Postura ante la IAG: <i class="punto azul"></i>reguladora, <i class="punto ambar"></i>promotora, <i class="punto rojo"></i>prohibitiva o promotora y punitiva, <i class="punto gris"></i>no vigente.</p>
+        </article>
+
+        <article class="paso" data-paso="3">
+          <h3>03 Proceso</h3>
+          <p>Etapas proyectuales y procesos cognitivos.</p>
+          <ul class="lista">
+          <li><button type="button" data-nodo="p1"><strong>01 Comprensión del encargo</strong> <span>Leer el encargo, leer entre líneas, fijar alcances.</span></button></li>
+          <li><button type="button" data-nodo="p2"><strong>02 Enmarcar e investigar</strong> <span>Problematizar, enmarcar, investigar, agrupar hallazgos.</span></button></li>
+          <li><button type="button" data-nodo="p3"><strong>03 Idear, prototipar y testear</strong> <span>Idear, representar, prototipar, testear, decidir, desarrollar.</span></button></li>
+          <li><button type="button" data-nodo="p4"><strong>04 Fundamentar y comunicar</strong> <span>Fundamentar, argumentar y comunicar, responder comentarios, reconocer lo aprendido.</span></button></li>
+          </ul>
+        </article>
+
+        <article class="paso" data-paso="4">
+          <h3>04 Papel de la IAG [H]</h3>
+          <p>Rol hipotético aún no validado en cursos de esta tesis.</p>
+          <ul class="lista">
+          <li><button type="button" data-nodo="i1"><strong>01 Comprensión del encargo</strong> <span>Señalar ambigüedades y proponer preguntas sobre el encargo.</span></button></li>
+          <li><button type="button" data-nodo="i2"><strong>02 Enmarcar e investigar</strong> <span>Sugerir enfoques o términos de búsqueda; abrir contraargumentos.</span></button></li>
+          <li><button type="button" data-nodo="i3"><strong>03 Idear, prototipar y testear</strong> <span>Proponer variaciones o preguntas para una prueba.</span></button></li>
+          <li><button type="button" data-nodo="i4"><strong>04 Fundamentar y comunicar</strong> <span>Examinar coherencia del argumento; formular objeciones.</span></button></li>
+          </ul>
+        </article>
+
+        <article class="paso" data-paso="5">
+          <h3>05 Decisión humana</h3>
+          <p>Lo que la persona conserva y revisa.</p>
+          <ul class="lista">
+          <li><button type="button" data-nodo="d1"><strong>01 Comprensión del encargo</strong> <span>Determinar qué problema vale la pena abordar.</span></button></li>
+          <li><button type="button" data-nodo="d2"><strong>02 Enmarcar e investigar</strong> <span>Adoptar una postura y verificar fuentes.</span></button></li>
+          <li><button type="button" data-nodo="d3"><strong>03 Idear, prototipar y testear</strong> <span>Elegir criterios, valorar pruebas, decidir el paso siguiente.</span></button></li>
+          <li><button type="button" data-nodo="d4"><strong>04 Fundamentar y comunicar</strong> <span>Sostener o cambiar razones; decidir qué comunicar.</span></button></li>
+          </ul>
+        </article>
+
+        <article class="paso" data-paso="6">
+          <h3>Núcleo de la tesis</h3>
+          <p><span class="nucleo-texto">Acompañar a quien diseña a pasar de recibir propuestas generadas a formular y defender ideas propias, con autonomía progresiva.</span></p>
+        </article>
+
+        <article class="paso" data-paso="7">
+          <h3>Riesgos por examinar</h3>
+          <p>Uno por cada etapa del proceso.</p>
+          <dl>
+            <dt>01 Comprensión del encargo</dt><dd>Aceptar el problema reformulado por la IAG sin examinarlo. [H]</dd>
+            <dt>02 Enmarcar e investigar</dt><dd>Confundir una respuesta fluida con investigación suficiente. [H · F4]</dd>
+            <dt>03 Idear, prototipar y testear</dt><dd>Fijación o similitud entre propuestas en ciertas condiciones. [E F2/F3 · V local]</dd>
+            <dt>04 Fundamentar y comunicar</dt><dd>Mejorar la expresión sin evidenciar aprendizaje. [H · F5/F6]</dd>
+          </dl>
+          <h3>Tres relaciones por comprender</h3>
+          <dl>
+            <dt>R1 Repertorio y fijación</dt><dd>¿Las propuestas de IAG amplían alternativas o fijan el rumbo? Comparar diferencias reconocidas, fuentes y descartes.</dd>
+            <dt>R2 Evaluación y visibilidad</dt><dd>¿La forma de evaluar favorece revisar el proceso o justificarlo al final? Contrastar rúbrica, correcciones y versiones.</dd>
+            <dt>R3 Contraste y decisión</dt><dd>¿Una prueba con personas o materiales modifica el criterio? Seguir la evidencia y la razón para conservar o cambiar.</dd>
+          </dl>
+          <p class="clave">Estatuto de lo afirmado: E evidencia publicada, O observación docente preliminar, I interpretación o modelo propuesto, H hipótesis de intervención, V vacío por investigar.</p>
+          <p class="clave">Fuentes: F1 Crismond y Adams 2012, F2 Wadinambiarachchi et al. 2024, F3 Anderson et al. 2024, F4 Stadler et al. 2024, F5 Fan et al. 2025, F6 Lee et al. 2025, F7 Schön y Wiggins 1992.</p>
+          <p class="clave">Versión interactiva de la cartografía v3.0, 11 de diciembre de 2026. <a href="cartografia-mediag.png" target="_blank" rel="noopener">Ver el esquema original</a></p>
+        </article>
+
+      </div>
+    </section>
+
+    <p>Consideramos que <mark data-tema="Enseñanza del diseño">no necesitamos formar estudiantes que sólo sepan utilizar herramientas, sino formar profesionales que comprendan las posibilidades que les aporta la tecnología</mark>, sistematizando las decisiones, los inputs, […]</p>
+
+    <footer>
+      <p>Desarrollado por Javiera Alvear S, Matías Pezoa P y Felipe Roa R para el Taller de contribución, Magíster en Ciencias del Diseño, UAI en verano 2026 de Nicolás Díaz Bejarano, Tomas Folch y Tomas Carbonell.</p>
+      <p>La relación entre texto y mapa toma como referencia <a href="https://decay.connie.surf" target="_blank" rel="noopener">The Organic Web</a>, de Connie Liu.</p>
+    </footer>
+  </main>
+
+  <aside class="mapa" aria-label="Referencias">
+    <button type="button" class="vista" aria-pressed="false">Ver lista</button>
+    <svg class="hilos" aria-hidden="true"></svg>
+    <div class="temas"><p class="aviso">Cargando referencias…</p></div>
+    <div class="carto"><svg viewBox="0 0 1000 1130" aria-hidden="true"></svg></div>
+  </aside>
+
+  <script src="cartografia.js"></script>
+  <script src="contribucion.js"></script>
+</body>
+</html>
