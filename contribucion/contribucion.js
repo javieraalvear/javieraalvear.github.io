@@ -62,13 +62,13 @@
       if (!temas.has(d.tema)) temas.set(d.tema, { refs: [] });
       if (d.titulo) temas.get(d.tema).refs.push(d);
     });
-    var n = temas.size, i = 0;
+    var i = 0;
     temas.forEach(function (t, nombre) {
       t.el = crear('section', 'tema');
       t.boton = crear('button', 'tema__nombre', nombre);
       t.boton.type = 'button';
-      t.boton.style.left = [5, 12, 7, 15][i % 4] + '%';
-      t.boton.style.top = (10 + i * (78 / Math.max(1, n - 1))) + '%';
+      // x, y: dónde está; ph: fase de su deriva; hondo: cuánto lo arrastra el scroll
+      t.i = i; t.x = t.y = null; t.vx = t.vy = 0; t.ph = i * 2.4; t.hondo = [1, .45, .8, .6][i % 4];
       t.lista = crear('ul', 'refs');
       t.refs.forEach(function (r) {
         var esLink = /^https?:\/\//.test(r.url);
@@ -93,7 +93,7 @@
         else irA(m);
       });
     });
-    actualizar();
+    medir(); actualizar(); pintar();
   }
 
   function irA(m) {
@@ -116,17 +116,17 @@
       if (!movido && Math.hypot(e.clientX - ini.x, e.clientY - ini.y) < 5) return;
       movido = true;
       var m = mapa.getBoundingClientRect();
-      var x = Math.max(0, Math.min(e.clientX - m.left - ini.dx, m.width - t.boton.offsetWidth));
-      var y = Math.max(0, Math.min(e.clientY - m.top - ini.dy, m.height - t.boton.offsetHeight));
-      t.boton.style.left = x / m.width * 100 + '%';
-      t.boton.style.top = y / m.height * 100 + '%';
-      dibujar();
+      var x = Math.max(0, Math.min(e.clientX - m.left - ini.dx, m.width - t.w));
+      var y = Math.max(0, Math.min(e.clientY - m.top - ini.dy, m.height - t.h));
+      t.puesto = { x: x / m.width, y: y / m.height }; // donde se suelta, se queda
+      t.x = x; t.y = y; t.vx = t.vy = 0;
+      pedir();
     });
     ['pointerup', 'pointercancel'].forEach(function (ev) { t.boton.addEventListener(ev, function () { ini = null; }); });
     t.boton.addEventListener('click', function () {
       if (movido) { movido = false; return; }
       var m = marcas.find(function (x) { return x.dataset.tema === nombre; });
-      if (m) irA(m); else { temaActivo = nombre; pintar(); }
+      if (m) irA(m); else { temaActivo = nombre; pintar(); pedir(); }
     });
   }
 
@@ -135,59 +135,156 @@
     return 'M' + x1 + ' ' + y1 + ' Q' + (x1 + x2) / 2 + ' ' + ((y1 + y2) / 2 + comba) + ' ' + x2 + ' ' + y2;
   }
 
-  function dibujar() {
-    svg.textContent = '';
-    hilo.setAttribute('d', '');
-    if (celular.matches || mapa.classList.contains('lista')) return;
-    var o = mapa.getBoundingClientRect(), previo = null;
-    function linea(d, clase) {
-      var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      p.setAttribute('d', d); if (clase) p.setAttribute('class', clase); svg.append(p);
-    }
-    temas.forEach(function (t) {
-      var r = t.boton.getBoundingClientRect();
-      var p = { x: r.left - o.left + r.width / 2, y: r.top - o.top + r.height / 2 };
-      if (previo) linea(curva(previo.x, previo.y, p.x, p.y), 'base');
-      previo = p;
+  /* ---------- mapa en movimiento ----------
+     Los temas giran alrededor de las referencias a medida que avanza la lectura: el que se lee
+     queda al frente, los leídos suben y los que vienen esperan abajo. Además derivan y el scroll los arrastra. */
+  var SITIOS = [[0, .04, 0], [1, .13, .17], [2, .03, .3], [3, .36, .41], [3.5, .6, .43]]; // [distancia en la lectura, x, separación vertical del centro]
+  var trazos = [], usados = 0, aLaVista = true, antes = 0, scrollAntes = window.scrollY, viento = 0;
+  // "Dónde se delega": en computador vive en el mapa; en celular vuelve a su lugar en el texto
+  var bloque = document.querySelector('.delega'), sitioBloque = document.createComment('delega'), finRamas = document.querySelector('[data-fin-ramas]');
+  if (bloque) bloque.before(sitioBloque);
+  function ubicar() { if (!bloque) return; if (celular.matches) sitioBloque.after(bloque); else mapa.append(bloque); }
+  celular.addEventListener('change', function () { ubicar(); medir(); pedir(); });
+  ubicar();
+
+  function quieto() { return document.body.classList.contains('quieto'); }
+  function enMapa() { return !celular.matches && !mapa.classList.contains('lista'); }
+  function conRamas() { return !!(marcaActiva && marcaActiva.hasAttribute('data-ramas')); }
+
+  function medir() {
+    temas.forEach(function (t) { t.w = t.boton.offsetWidth; t.h = t.boton.offsetHeight; });
+  }
+
+  // zona de la página que ocupa una marca: la frase, o hasta data-fin-ramas si abre el bloque
+  function zona(m) {
+    if (m.hasAttribute('data-ramas')) return [centro(m), (finRamas || m).getBoundingClientRect().bottom];
+    var c = centro(m); return [c, c];
+  }
+  function vuelta(d, n) { d = ((d % n) + n) % n; return d > n / 2 ? d - n : d; }
+  // posición de lectura en la lista de temas, con decimales entre una frase y la siguiente
+  function lectura() {
+    var meta = innerHeight * LINEA, n = temas.size, previo = null, f = null;
+    marcas.some(function (m) {
+      var t = temas.get(m.dataset.tema); if (!t) return false;
+      var z = zona(m);
+      if (meta < z[0]) {
+        if (!previo) f = t.i;
+        else { var p = (meta - previo.z[1]) / Math.max(1, z[0] - previo.z[1]); p = Math.max(0, Math.min(1, p)); f = previo.i + vuelta(t.i - previo.i, n) * p * p * (3 - 2 * p); }
+        return true;
+      }
+      previo = { z: z, i: t.i };
+      return false;
     });
-    var t = temas.get(temaActivo);
-    if (!t) return;
-    var b = t.boton.getBoundingClientRect();
-    t.lista.querySelectorAll('.ref').forEach(function (ref) {
-      var r = ref.getBoundingClientRect();
-      linea(curva(b.right - o.left, b.top - o.top + b.height / 2, r.left - o.left, r.top - o.top + r.height / 2));
+    return f === null ? (previo ? previo.i : 0) : f;
+  }
+  function sitio(u, n) {
+    var a = Math.min(3.5, Math.abs(u) * 7 / Math.max(7, n)), k = 1;
+    while (k < SITIOS.length - 1 && a > SITIOS[k][0]) k++;
+    var p = SITIOS[k - 1], q = SITIOS[k], e = (a - p[0]) / (q[0] - p[0]);
+    return { x: p[1] + (q[1] - p[1]) * e, y: .47 + (u < 0 ? -1 : 1) * (p[2] + (q[2] - p[2]) * e) };
+  }
+
+  function mover(ahora) {
+    var W = mapa.clientWidth, H = mapa.clientHeight, q = quieto(), dt = Math.min(40, ahora - antes || 16) / 16.7, s = ahora / 1000;
+    antes = ahora;
+    var dy = window.scrollY - scrollAntes; scrollAntes = window.scrollY;
+    viento = q ? 0 : viento * .88 + Math.max(-60, Math.min(60, dy)) * .3;
+    var f = lectura(), n = temas.size, cajas = [], abiertas = conRamas();
+    temas.forEach(function (t, nombre) {
+      var act = nombre === temaActivo, u = vuelta(t.i - f, n);
+      // sin movimiento: columna fija, como una lista
+      var p = t.puesto || (q ? { x: [.05, .12, .07, .15][t.i % 4], y: .1 + t.i * .78 / Math.max(1, n - 1) } : sitio(u, n));
+      if (abiertas && !t.puesto && !q) p.x = Math.abs(u) > 2 ? .05 : Math.min(p.x, .09); // con el bloque abierto, los temas quedan en la columna izquierda
+      var lejos = q ? .5 : Math.min(1, Math.abs(u) / 2);
+      t.esc = q ? 1 : 1.22 - .34 * lejos; t.op = act ? 1 : 1 - .32 * lejos;
+      var b = { o: t, x: p.x * W, y: p.y * H - (t.puesto || q ? 0 : t.h / 2), w: t.w * t.esc, h: t.h * t.esc, peso: t.puesto ? 0 : act ? .15 : 1 };
+      if (!q) { b.x += Math.sin(s * .55 + t.ph) * 13; b.y += Math.cos(s * .43 + t.ph * 1.3) * 11 - viento * t.hondo * 3; }
+      cajas.push(b);
     });
-    if (marcaActiva && marcaActiva.dataset.tema === temaActivo) {
-      var m = marcaActiva.getBoundingClientRect();
-      if (m.bottom > 0 && m.top < innerHeight) hilo.setAttribute('d', curva(m.right, (m.top + m.bottom) / 2, b.left, b.top + b.height / 2));
+    // nada se pisa
+    for (var k = 0; k < 6; k++) for (var i = 0; i < cajas.length; i++) for (var j = i + 1; j < cajas.length; j++) {
+      var a = cajas[i], c = cajas[j], tot = a.peso + c.peso;
+      if (!tot) continue;
+      var ox = Math.min(a.x + a.w, c.x + c.w) - Math.max(a.x, c.x), oy = Math.min(a.y + a.h, c.y + c.h) - Math.max(a.y, c.y) + 6;
+      if (ox <= 0 || oy <= 0) continue;
+      var sg = a.y + a.h / 2 < c.y + c.h / 2 ? -1 : 1;
+      a.y += sg * oy * a.peso / tot; c.y -= sg * oy * c.peso / tot;
     }
+    cajas.forEach(function (b) {
+      var o = b.o; if (!o) return;
+      var tx = Math.max(4, Math.min(W - b.w - 8, b.x)), ty = Math.max(8, Math.min(H - b.h - 8, b.y));
+      if (o.x === null || q) { o.x = tx; o.y = ty; o.vx = o.vy = 0; }
+      else { // resorte
+        o.vx = (o.vx + (tx - o.x) * .022 * dt) * Math.pow(.78, dt); o.vy = (o.vy + (ty - o.y) * .022 * dt) * Math.pow(.78, dt);
+        o.x += o.vx * dt; o.y += o.vy * dt;
+      }
+      o.ee = o.ee && !q ? o.ee + (o.esc - o.ee) * .1 * dt : o.esc;
+      o.boton.style.transform = 'translate(' + o.x.toFixed(1) + 'px,' + o.y.toFixed(1) + 'px) scale(' + o.ee.toFixed(3) + ')';
+      o.boton.style.opacity = o.op.toFixed(2);
+    });
+    mapa.classList.toggle('con-ramas', abiertas);
+    return temas.get(temaActivo);
+  }
+
+  function trazo(d, clase, op) {
+    var p = trazos[usados] || (trazos[usados] = svg.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'path')));
+    usados++;
+    p.setAttribute('d', d);
+    if (p.getAttribute('class') !== clase) p.setAttribute('class', clase);
+    p.style.opacity = op === undefined ? '' : op;
+  }
+  function centroTema(t) { var e = t.ee || 1; return { x: t.x + 14 * e, y: t.y + t.h * e / 2 }; }
+
+  function dibujar(ahora) {
+    usados = 0;
+    if (!enMapa() || !temas.size) { svg.textContent = ''; trazos = []; hilo.setAttribute('d', ''); return; }
+    var t = mover(ahora || performance.now()), previo = null, o = mapa.getBoundingClientRect();
+    temas.forEach(function (x) { var p = centroTema(x); if (previo) trazo(curva(previo.x, previo.y, p.x, p.y), 'base'); previo = p; });
+    var abre = conRamas(), raiz = t && centroTema(t), der = t ? t.x + t.w * (t.ee || 1) : 0;
+    if (abre && raiz && bloque) { var tt = bloque.querySelector('h3').getBoundingClientRect(); trazo(curva(der, raiz.y, tt.left - o.left - 4, tt.top - o.top + tt.height / 2), ''); }
+    var d = '';
+    if (t) {
+      if (!abre) t.lista.querySelectorAll('.ref').forEach(function (ref) {
+        var r = ref.getBoundingClientRect();
+        if (r.width) trazo(curva(der, raiz.y, r.left - o.left, r.top - o.top + r.height / 2), '');
+      });
+      if (marcaActiva && marcaActiva.dataset.tema === temaActivo) {
+        var m = marcaActiva.getBoundingClientRect();
+        if (m.bottom > 0 && m.top < innerHeight) d = curva(m.right, (m.top + m.bottom) / 2, o.left + raiz.x - 8, o.top + raiz.y);
+      }
+    }
+    hilo.setAttribute('d', d);
+    while (trazos.length > usados) trazos.pop().remove();
   }
 
   function pintar() {
     marcas.forEach(function (m) { m.classList.toggle('activo', m === marcaActiva && !celular.matches); });
     temas.forEach(function (t, nombre) { t.el.classList.toggle('activo', nombre === temaActivo); });
-    dibujar();
   }
 
-  function actualizar() {
+  function actualizar(ahora) {
     cuadro = 0;
     var meta = innerHeight * LINEA, mejor = null, dist = Infinity;
-    marcas.forEach(function (m) { var d = Math.abs(centro(m) - meta); if (d < dist) { dist = d; mejor = m; } });
+    marcas.forEach(function (m) { var z = zona(m), d = Math.max(z[0] - meta, meta - z[1], 0); if (d < dist) { dist = d; mejor = m; } });
     if (mejor !== marcaActiva) { marcaActiva = mejor; temaActivo = mejor && mejor.dataset.tema; pintar(); }
-    else dibujar();
+    dibujar(ahora);
+    // sigue moviéndose mientras el mapa está a la vista
+    if (aLaVista && enMapa() && !quieto() && !document.body.classList.contains('pk')) pedir();
   }
   function pedir() { if (!cuadro) cuadro = requestAnimationFrame(actualizar); }
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { aLaVista = e[e.length - 1].isIntersecting; if (aLaVista) pedir(); }).observe(mapa);
+  if (window.MutationObserver) new MutationObserver(pedir).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
   vista.addEventListener('click', function () {
     var lista = mapa.classList.toggle('lista');
     vista.setAttribute('aria-pressed', lista);
     vista.textContent = lista ? 'Ver mapa' : 'Ver lista';
     mapa.scrollTop = 0;
-    dibujar();
+    medir(); pedir();
   });
   window.addEventListener('scroll', pedir, { passive: true });
-  window.addEventListener('resize', function () { pintar(); pedir(); });
-  if (document.fonts) document.fonts.ready.then(pedir);
+  window.addEventListener('resize', function () { medir(); pintar(); pedir(); });
+  if (document.fonts) document.fonts.ready.then(function () { medir(); pedir(); });
 
   fetch('referencias.csv').then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(function (t) { construir(leerCsv(t)); })

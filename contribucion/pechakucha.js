@@ -7,13 +7,14 @@
     if (armado) return; armado = true;
     pk.querySelectorAll('[data-clon]').forEach(function (d) {
       var c = $('body > :not(#pk) ' + d.dataset.clon).cloneNode(true);
-      c.querySelectorAll('.cuadrantes__hilos').forEach(function (s) { s.remove(); });
+      c.querySelectorAll('.arcos, .marca').forEach(function (s) { s.remove(); }); c.querySelectorAll('li').forEach(function (s) { s.removeAttribute('style'); });
       [c].concat(Array.from(c.querySelectorAll('*'))).forEach(function (e) {
         e.classList.remove('espera', 'a', 'on'); ['data-grupo', 'data-c', 'tabindex', 'role', 'aria-haspopup', 'id'].forEach(function (k) { e.removeAttribute(k); });
         if (e.dataset.fin) e.textContent = e.dataset.fin;
         if (e.matches('button')) e.tabIndex = -1;
       });
       d.append(c);
+      if (c.matches('.linea')) window.delega(c);
     });
   }
   function mostrar() {

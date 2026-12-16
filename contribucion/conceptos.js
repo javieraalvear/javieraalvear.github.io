@@ -28,15 +28,17 @@
   var porId = {}, ficha = document.getElementById('ficha'), hilos = document.getElementById('vinculos'), activo = null, fijado = null, origen = null;
   CONCEPTOS.forEach(function (c) { porId[c.id] = c; });
 
+  // el bloque "Dónde se delega" puede estar en el mapa, fuera de su sección
+  function seccion(el) { return el.closest('[data-lamina]') || document.querySelector('main[data-lamina]'); }
   function lugar(el) {
-    var paso = el.closest('.paso'), sec = el.closest('[data-lamina]'), h = '';
+    var paso = el.closest('.paso, .delega'), sec = seccion(el), h = '';
     if (paso) $$('h3', paso).forEach(function (t) { if (t.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) h = t.textContent; });
     return h || (sec ? sec.dataset.lamina : '');
   }
 
   /* ---------- enlazar el texto ---------- */
   // en cada párrafo se marca solo la primera mención de cada concepto, para no llenar la lectura de subrayados
-  $$('.ensayo p, .ensayo blockquote p, .paso dt, .paso dd, .paso ul.lista button, .banda p:not(.fuente):not(.clave), .banda h3, .banda dd, .matriz tbody th, .matriz td, .eje, .linea li, .flujo strong, .flujo span, .portada__bajada').forEach(function (bloque) {
+  $$('.ensayo p, .ensayo blockquote p, .paso dt, .paso dd, .paso ul.lista button, .banda p:not(.fuente):not(.clave), .banda h3, .banda dd, .matriz tbody th, .matriz td, .linea li, .portada__bajada').forEach(function (bloque) {
     if (bloque.closest('#pk')) return;
     var vistos = new Set(), w = document.createTreeWalker(bloque, NodeFilter.SHOW_TEXT), n, textos = [];
     while ((n = w.nextNode())) if (!n.parentElement.closest('a')) textos.push(n);
@@ -60,59 +62,31 @@
   CONCEPTOS.forEach(function (c) {
     var ya = new Set();
     c.usos.forEach(function (s) {
-      var l = s.closest('[data-lamina]');
+      var l = seccion(s);
       if (s.closest('button') || ya.has(l)) return;
       ya.add(l); s.tabIndex = 0; s.setAttribute('role', 'button'); s.setAttribute('aria-haspopup', 'dialog');
     });
     c.usos = c.usos.filter(function (s) { if (c.usos.length > 1) return true; s.replaceWith.apply(s, Array.from(s.childNodes)); return false; });
   });
 
-  /* ---------- universidades: cartografía y cuadrantes ---------- */
-  var caja = document.querySelector('.cuadrantes'), lin = caja.querySelector('svg'), unis = $$('.uni', caja), posturas = $$('.posturas li', caja), lineas = [];
-  unis.forEach(function (u) {
-    var id = u.dataset.u;
-    UNIS[id] = { id: id, nombre: u.querySelector('strong').textContent, tema: 'Universidad en Chile', nodos: [], usos: $$('[data-nodo="' + id + '"]').concat(u, posturas.filter(function (p) { return p.dataset.us.split(' ').includes(id); })) };
-    porId[id] = UNIS[id];
-  });
-  posturas.forEach(function (p) { p.dataset.us.split(' ').forEach(function (id) {
-    var l = document.createElementNS('http://www.w3.org/2000/svg', 'path'); lin.append(l);
-    lineas.push({ u: unis.find(function (u) { return u.dataset.u === id; }), p: p, l: l });
-  }); });
-  function trazar() {
-    var o = caja.getBoundingClientRect();
-    lineas.forEach(function (x) {
-      var a = x.u.querySelector('.punto').getBoundingClientRect(), b = x.p.getBoundingClientRect(), izq = b.left < a.left;
-      var x1 = a.left + a.width / 2 - o.left, y1 = a.top + a.height / 2 - o.top, x2 = (izq ? b.right : b.left) - o.left, y2 = b.top + b.height / 2 - o.top, m = (x1 + x2) / 2;
-      x.l.setAttribute('d', 'M' + x1 + ' ' + y1 + 'C' + m + ' ' + y1 + ' ' + m + ' ' + y2 + ' ' + x2 + ' ' + y2);
-    });
-  }
-  function encenderUnis(ids) {
-    caja.classList.toggle('con-foco', !!ids.length);
-    unis.forEach(function (u) { u.classList.toggle('on', ids.includes(u.dataset.u)); });
-    lineas.forEach(function (x) { x.l.classList.toggle('on', ids.includes(x.u.dataset.u)); });
-    posturas.forEach(function (p) { p.classList.toggle('on', p.dataset.us.split(' ').some(function (i) { return ids.includes(i); })); });
-  }
-  posturas.forEach(function (p) {
-    p.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') encenderUnis(p.dataset.us.split(' ')); });
-    p.addEventListener('pointerleave', function () { encenderUnis(fijado && UNIS[fijado] ? [fijado] : []); });
-  });
+  /* ---------- universidades: cada botón de la cartografía ---------- */
+  $$('[data-uni]').forEach(function (b) { UNIS[b.dataset.nodo] = { nombre: b.querySelector('strong').textContent, boton: b }; });
 
   /* ---------- encender un concepto ---------- */
   function encender(id) {
     if (id === activo) return;
     activo = id;
     $$('.con.on').forEach(function (s) { s.classList.remove('on'); });
-    if (id && !UNIS[id]) porId[id].usos.forEach(function (s) { s.classList.add('on'); });
-    encenderUnis(id && UNIS[id] ? [id] : []);
+    if (id) porId[id].usos.forEach(function (s) { s.classList.add('on'); });
     unir();
   }
   function unir() {
     hilos.textContent = '';
-    if (!activo || UNIS[activo]) return;
+    if (!activo) return;
     var previo = null;
     porId[activo].usos.forEach(function (s) {
       var r = s.getClientRects()[0];
-      if (!r || r.bottom < 0 || r.top > innerHeight) return;
+      if (!r || r.bottom < 0 || r.top > innerHeight || getComputedStyle(s).visibility === 'hidden') return;
       var p = { x: r.left + r.width / 2, y: r.top, b: r.bottom };
       if (previo) {
         var y1 = p.y > previo.b ? previo.b : previo.y, y2 = p.y > previo.b ? p.y : p.b, l = document.createElementNS('http://www.w3.org/2000/svg', 'path');
@@ -127,8 +101,7 @@
   /* ---------- ficha con todas las menciones ---------- */
   function nuevo(tag, texto) { var e = document.createElement(tag); if (texto) e.textContent = texto; return e; }
   function extracto(el) {
-    if (!el.matches('.con')) return el.matches('.uni') ? el.querySelector('span').textContent : Array.from(el.children).slice(el.matches('li') ? 0 : 1).map(function (x) { return x.textContent.trim(); }).filter(Boolean).slice(0, 2).join('. ');
-    var b = el.closest('p, dd, dt, li, h3, td, th, button, .eje') || el, t = b.textContent.replace(/\s+/g, ' ').trim(), r = document.createRange();
+    var b = el.closest('p, dd, dt, li, h3, td, th, button') || el, t = b.textContent.replace(/\s+/g, ' ').trim(), r = document.createRange();
     r.setStart(b, 0); r.setEndBefore(el);
     var i = r.toString().replace(/\s+/g, ' ').trimStart().length, a = Math.max(0, i - 34), z = Math.min(t.length, i + el.textContent.length + 44);
     if (a) a = t.indexOf(' ', a) + 1; if (z < t.length) z = t.lastIndexOf(' ', z);
@@ -137,6 +110,7 @@
   // la ficha se pone al lado contrario, para no tapar la mención
   function acomodar(el) { var r = el.getClientRects()[0] || el.getBoundingClientRect(); ficha.classList.toggle('izq', r.left + Math.min(r.width, 300) / 2 > innerWidth * .5); }
   function saltar(el) {
+    if (el.closest('.mapa')) el = document.querySelector('mark[data-ramas]');
     acomodar(el);
     var r = el.getBoundingClientRect(), enCarto = innerWidth <= 900 && el.closest('.capas__cuerpo');
     scrollTo({ top: scrollY + r.top + Math.min(r.height, 60) / 2 - innerHeight * (enCarto ? .52 : innerWidth <= 900 ? .3 : .4), behavior: document.body.classList.contains('quieto') ? 'instant' : 'smooth' });
@@ -177,24 +151,21 @@
   document.addEventListener('pointerover', function (e) {
     if (e.pointerType !== 'mouse') return;
     if (document.body.classList.contains('pk')) return;
-    var s = e.target.closest && e.target.closest('.con, .uni');
-    if (e.target.closest && e.target.closest('.posturas') && !s) return;
-    encender(s ? s.dataset.c || s.dataset.u : fijado);
+    var s = e.target.closest && e.target.closest('.con');
+    encender(s ? s.dataset.c : fijado);
   });
   // en captura: dentro de una frase subrayada, el concepto tiene prioridad sobre la frase
   document.addEventListener('click', function (e) {
     if (ficha.contains(e.target) || document.body.classList.contains('pk') || e.target.closest('dialog')) return;
-    var s = e.target.closest('.con, .uni');
-    if (s && !(s.matches('.con') && s.closest('button'))) { e.stopPropagation(); var id = s.dataset.c || s.dataset.u; if (fijado === id && origen === s) cerrar(true); else abrir(id, s); }
+    var s = e.target.closest('.con');
+    if (s && !s.closest('button')) { e.stopPropagation(); var id = s.dataset.c; if (fijado === id && origen === s) cerrar(true); else abrir(id, s); }
     else cerrar(false);
   }, true);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') cerrar(true);
     else if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.con')) { e.preventDefault(); abrir(e.target.dataset.c, e.target); }
   });
-  window.conceptos = { lista: CONCEPTOS.filter(function (c) { return c.usos.length; }), unis: UNIS, abrir: abrir, saltar: saltar };
+  window.conceptos = { lista: CONCEPTOS.filter(function (c) { return c.usos.length; }), unis: UNIS, abrir: abrir, saltar: saltar, seccion: seccion };
   var q = 0;
   addEventListener('scroll', function () { if (activo && !q) q = requestAnimationFrame(function () { q = 0; unir(); }); }, { passive: true });
-  addEventListener('resize', trazar);
-  document.fonts.ready.then(function () { trazar(); if (window.ResizeObserver) new ResizeObserver(trazar).observe(caja); });
 })();

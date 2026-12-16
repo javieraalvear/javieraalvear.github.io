@@ -12,7 +12,7 @@
     C.lista.forEach(function (c) {
       nodo(c.id, c.nombre, 'con', function () { C.saltar(c.usos[0]); C.abrir(c.id, c.usos[0]); });
       c.usos.forEach(function (u) {
-        unir(c.id, 's' + u.closest('[data-lamina]').dataset.lamina);
+        unir(c.id, 's' + C.seccion(u).dataset.lamina);
         var b = u.closest('p, dd, li, tr'); if (b) { if (!bloques.has(b)) bloques.set(b, []); bloques.get(b).push(c.id); }
       });
     });
@@ -24,9 +24,9 @@
     });
     C.lista.forEach(function (c) { if (c.tema) unir(c.id, 't' + c.tema); });
     Object.keys(C.unis).forEach(function (k) {
-      var u = C.unis[k], el = document.querySelector('.cuadrantes .uni[data-u="' + k + '"]');
-      nodo('u' + k, u.nombre, 'uni', function () { C.saltar(el); }); unir('u' + k, 'sLas universidades'); unir('u' + k, 'tUniversidad en Chile');
-      u.usos.forEach(function (x) { if (x.matches('li')) x.querySelectorAll('.con').forEach(function (y) { unir('u' + k, y.dataset.c); }); });
+      var u = C.unis[k];
+      nodo('u' + k, u.nombre, 'uni', function () { C.saltar(u.boton); }); unir('u' + k, 'sCartografía de contribución'); unir('u' + k, 'tUniversidad en Chile');
+      u.boton.querySelectorAll('.con').forEach(function (y) { unir('u' + k, y.dataset.c); });
     });
     (window.referencias || []).forEach(function (r) {
       if (!r.titulo) return;
