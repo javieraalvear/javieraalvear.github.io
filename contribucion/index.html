@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contribución — Javiera Alvear, Matías Pezoa y Felipe Roa</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <title>medIAG. Alvear, Pezoa y Roa</title>
+  <meta name="description" content="Metodología para el uso consciente y consistente de IAG en procesos en aprendizaje de carreras proyectuales.">
   <link rel="stylesheet" href="contribucion.css">
 </head>
 <body>
@@ -14,15 +13,21 @@
        El tema debe llamarse igual que en referencias.csv.
        Los párrafos con class="pendiente" son fragmentos sin terminar. -->
 
+  <canvas id="hebras" aria-hidden="true"></canvas>
+  <canvas id="corte" aria-hidden="true"></canvas>
   <svg class="hilo" aria-hidden="true"><path></path></svg>
 
-  <main class="ensayo">
-    <nav class="nav" aria-label="Secciones"><a href="../">Inicio</a><a href="../perfil/">Perfil</a></nav>
+  <!-- PORTADA -->
+  <header class="portada" data-lamina="Portada">
+    <h1 class="cover-title" aria-label="medIAG"><span class="orig" aria-hidden="true">medIAG</span></h1>
+    <p class="portada__bajada rise" data-d="900">Metodología para el uso consciente y consistente de IAG en procesos en aprendizaje de carreras proyectuales</p>
+    <p class="portada__autores rise" data-d="1200">Javiera Alvear S · Matías Pezoa P · Felipe Roa R</p>
+  </header>
 
-    <header>
-      <h1>Contribución</h1>
-      <p class="estado">Borrador</p>
-    </header>
+  <!-- PÁGINAS 1 Y 2. MÓDULO 1: CONTRIBUCIÓN A ESCALA DEL PROYECTO (1200 palabras) -->
+  <div class="lectura">
+  <main class="ensayo" data-lamina="Contribución a escala del proyecto" data-mod="Módulo 1">
+    <h2 class="oculto">Contribución a escala del proyecto</h2>
 
     <blockquote>
       <p><mark data-tema="Ley de IA y permisología">“Todo chileno que quiera innovar con IA lo podrá hacer sin pasar por ningún tipo de permisología. Ese es el punto clave, el corazón de la ley”</mark>, señala la ministra de Ciencia, Tecnología, Conocimiento e Innovación Ximena Lincolao.</p>
@@ -42,22 +47,127 @@
     <p class="pendiente">[…] a un algoritmo que posiblemente no tiene la capacidad de sensibilizar a escenarios desde la imagen, […]</p>
     <p class="pendiente">[…] es utilizado para optimizar tiempos, obtener resultados fidedignos, ser más convincente o innovador al momento de plantear un posible resultado.</p>
 
-    <section class="capas" aria-labelledby="capas-titulo">
-      <h2 id="capas-titulo">Cartografía por capas</h2>
-      <p>Acompañamiento de diseño con IAG: de los actores al núcleo de la tesis (MEDIAG).</p>
+    
+
+    <p>Consideramos que <mark data-tema="Enseñanza del diseño">no necesitamos formar estudiantes que sólo sepan utilizar herramientas, sino formar profesionales que comprendan las posibilidades que les aporta la tecnología</mark>, sistematizando las decisiones, los inputs, […]</p>
+
+  </main>
+
+  <aside class="mapa" aria-label="Referencias">
+    <button type="button" class="vista" aria-pressed="false">Ver lista</button>
+    <svg class="hilos" aria-hidden="true"></svg>
+    <div class="temas"><p class="aviso">Cargando referencias…</p></div>
+  </aside>
+  </div>
+
+  <section class="banda" data-lamina="Evidencia">
+    <h2 class="titulo">Evidencia de la necesidad</h2>
+    <div class="evidencia" data-grupo>
+      <div class="rise">
+        <p class="cifra cifra--grande"><span data-count>3</span> de <span data-count>4</span></p>
+        <p>estudiantes de 16 años o más en la OCDE declaran usar IA generativa. Son el grupo que más la usa.</p>
+      </div>
+      <dl>
+        <div class="rise"><dt class="cifra" data-count>60</dt><dd>personas: quienes idearon con imágenes de IA se fijaron más en el primer ejemplo y produjeron menos ideas, menos variadas.</dd></div>
+        <div class="rise"><dt class="cifra" data-count>54</dt><dd>participantes: quienes escribieron con ChatGPT sintieron menos autoría y les costó citar lo que acababan de escribir.</dd></div>
+        <div class="rise"><dt class="cifra">Taller</dt><dd>propuestas escuetas y parecidas entre sí después de consultar una IAG (observación docente preliminar).</dd></div>
+      </dl>
+    </div>
+    <p class="fuente">Fuentes: <a href="https://www.oecd.org/en/about/news/announcements/2026/01/ai-use-by-individuals-surges-across-the-oecd-as-adoption-by-firms-continues-to-expand.html" target="_blank" rel="noopener">OCDE (2026)</a>; <a href="https://doi.org/10.1145/3613904.3642919" target="_blank" rel="noopener">Wadinambiarachchi et al. (2024)</a>; <a href="https://doi.org/10.48550/arXiv.2506.08872" target="_blank" rel="noopener">Kosmyna et al. (2025)</a>.</p>
+  </section>
+
+  <!-- PÁGINAS 3 Y 4. MATRIZ DE CONTRIBUCIÓN -->
+  <section class="banda" data-lamina="Matriz de contribución">
+    <h2 class="titulo">Matriz de contribución</h2>
+    <table class="matriz" data-grupo>
+      <thead><tr><td></td><th scope="col">Proceso</th><th scope="col">Papel de la IAG [H]</th><th scope="col">Decisión humana</th><th scope="col">Riesgo por examinar</th></tr></thead>
+      <tbody>
+        <tr class="rise"><th scope="row">01 Comprensión del encargo</th><td data-col="Proceso">Leer el encargo, leer entre líneas, fijar alcances.</td><td data-col="Papel de la IAG [H]">Señalar ambigüedades y proponer preguntas sobre el encargo.</td><td data-col="Decisión humana">Determinar qué problema vale la pena abordar.</td><td data-col="Riesgo por examinar">Aceptar el problema reformulado por la IAG sin examinarlo. [H]</td></tr>
+        <tr class="rise"><th scope="row">02 Enmarcar e investigar</th><td data-col="Proceso">Problematizar, enmarcar, investigar, agrupar hallazgos.</td><td data-col="Papel de la IAG [H]">Sugerir enfoques o términos de búsqueda; abrir contraargumentos.</td><td data-col="Decisión humana">Adoptar una postura y verificar fuentes.</td><td data-col="Riesgo por examinar">Confundir una respuesta fluida con investigación suficiente. [H · F4]</td></tr>
+        <tr class="rise"><th scope="row">03 Idear, prototipar y testear</th><td data-col="Proceso">Idear, representar, prototipar, testear, decidir, desarrollar.</td><td data-col="Papel de la IAG [H]">Proponer variaciones o preguntas para una prueba.</td><td data-col="Decisión humana">Elegir criterios, valorar pruebas, decidir el paso siguiente.</td><td data-col="Riesgo por examinar">Fijación o similitud entre propuestas en ciertas condiciones. [E F2/F3 · V local]</td></tr>
+        <tr class="rise"><th scope="row">04 Fundamentar y comunicar</th><td data-col="Proceso">Fundamentar, argumentar y comunicar, responder comentarios, reconocer lo aprendido.</td><td data-col="Papel de la IAG [H]">Examinar coherencia del argumento; formular objeciones.</td><td data-col="Decisión humana">Sostener o cambiar razones; decidir qué comunicar.</td><td data-col="Riesgo por examinar">Mejorar la expresión sin evidenciar aprendizaje. [H · F5/F6]</td></tr>
+      </tbody>
+    </table>
+    <p class="fuente">Estatuto de lo afirmado: E evidencia publicada, H hipótesis de intervención, V vacío por investigar. F2 a F6: ver referencias.</p>
+  </section>
+
+  <!-- PÁGINAS 5 Y 6. MÓDULO 2: EL MUNDO QUE CONSTRUYE EL PROYECTO (1200 palabras) -->
+  <section class="banda banda--frase" data-lamina="El mundo que construye el proyecto" data-mod="Módulo 2">
+    <h2 class="titulo">El mundo que construye el proyecto</h2>
+    <!-- AQUÍ VA EL TEXTO DEL MÓDULO 2 (1200 palabras). Un <p> por párrafo. -->
+    <p class="frase" data-fx="words">Fortalecer <b>la autoría del razonamiento de diseño</b> de los estudiantes, a través de un sistema que <b>registre sus decisiones y evite la delegación cognitiva</b>, por medio de una plataforma de archivo, seguimiento y evidencia</p>
+  </section>
+
+  <section class="banda" data-lamina="Dónde se delega">
+    <h2 class="titulo">Dónde se delega en la IAG</h2>
+    <ol class="linea" data-grupo>
+      <li class="si rise">Encargo</li><li class="si rise">Enmarcar</li><li class="si rise">Investigar</li><li class="si rise">Definir</li><li class="rise">Probar</li><li class="si rise">Decidir</li><li class="rise">Desarrollar</li><li class="si rise">Fundamentar</li><li class="rise">Evaluación</li>
+    </ol>
+    <p class="clave"><i class="punto lleno"></i>se delega <i class="punto hueco"></i>no se delega</p>
+  </section>
+
+  <section class="banda" data-lamina="La brecha">
+    <h2 class="titulo">La brecha</h2>
+    <div class="brecha">
+      <svg class="venn" viewBox="0 0 520 490" role="img" aria-label="Tres factores que se cruzan: social, económico y tecnológico" data-grupo>
+        <circle class="draw" data-v="1 2" pathLength="1" cx="180" cy="170" r="150"/>
+        <circle class="draw" data-v="1 3" pathLength="1" cx="340" cy="170" r="150"/>
+        <circle class="draw" data-v="2 3" pathLength="1" cx="260" cy="315" r="150"/>
+        <text x="115" y="150">Social</text><text x="405" y="150">Económico</text><text x="260" y="412">Tecnológico</text>
+        <text class="num" data-v="1" x="260" y="105">1</text><text class="num" data-v="2" x="158" y="268">2</text><text class="num" data-v="3" x="362" y="268">3</text>
+        <circle class="anillo" cx="260" cy="215" r="7"/><circle class="centro" cx="260" cy="215" r="7"/>
+      </svg>
+      <ol class="cruces" data-grupo>
+        <li class="rise" data-v="1" tabindex="0"><h3>Delegar es lo normal y lo barato</h3><p>Los estudiantes ya usan IAG, y el mercado paga cada vez menos por lo que ella produce rápido.</p></li>
+        <li class="rise" data-v="2" tabindex="0"><h3>Se adopta lo típico sin contrastarlo</h3><p>Un chat general devuelve lo más probable, y lo que recibe un estudiante se parece a lo que reciben los demás.</p></li>
+        <li class="rise" data-v="3" tabindex="0"><h3>Lo propio gana valor y la tecnología lo puede acompañar</h3><p>Conserva valor lo que se aparta de lo probable y se puede defender; una IA barata y local puede trabajar solo con ese material.</p></li>
+      </ol>
+    </div>
+    <div class="cajas" data-grupo>
+      <div class="caja rise"><h3>Chat de IAG</h3><p>Sin registro del proceso; respuestas genéricas.</p></div>
+      <div class="caja rise"><h3>Tablero de referentes</h3><p>Guarda imágenes sin justificar su elección.</p></div>
+      <div class="caja rise"><h3>Detector de IA</h3><p>Revisa el proyecto terminado y puede fallar.</p></div>
+    </div>
+    <p class="frase" data-fx="words"><b>Ninguna herramienta registra cómo el estudiante llega a sus decisiones de diseño</b>, ni de dónde viene cada imagen, referente o prototipo.</p>
+    <p class="fuente">Fuentes: Cagan y Vogel (2013); <a href="https://doi.org/10.1287/mnsc.2024.05420" target="_blank" rel="noopener">Demirci et al. (2025)</a>; <a href="https://doi.org/10.1126/sciadv.adn5290" target="_blank" rel="noopener">Doshi y Hauser (2024)</a>.</p>
+  </section>
+
+  <section class="banda" data-lamina="Cómo responde medIAG">
+    <h2 class="titulo">Cómo responde medIAG</h2>
+    <p class="entrada rise">Lo que propone la IA nunca llega directo al estudiante: primero lo revisan las reglas.</p>
+    <ol class="flujo" data-grupo>
+      <li class="rise"><strong>Archivo</strong><span>le da solo el Archivo</span></li>
+      <li class="rise"><strong>IA</strong><span>propone una respuesta</span></li>
+      <li class="rise reglas"><strong>Reglas</strong><span>conexiones, preguntas o abstención</span></li>
+      <li class="rise"><strong>Estudiante</strong></li>
+    </ol>
+    <div class="cajas cajas--reglas" data-grupo>
+      <div class="caja rise"><h3>Contexto cerrado</h3><p>La consulta usa solo el Archivo del estudiante.</p></div>
+      <div class="caja rise"><h3>No genera diseño</h3><p>No produce ideas, fundamentaciones ni imágenes, aunque se lo pidan. Sí produce preguntas y relaciones.</p></div>
+      <div class="caja rise"><h3>La IAG externa no se prohíbe</h3><p>Entra al Archivo declarada como IAG. El docente la ve marcada; el estudiante decide cómo usarla.</p></div>
+    </div>
+    <p class="fuente"><a href="https://matias-pezoa.github.io/work/mediag-motion/" target="_blank" rel="noopener">Ver la presentación completa de medIAG</a></p>
+  </section>
+
+  <!-- PÁGINAS 7 Y 8. CARTOGRAFÍA DE CONTRIBUCIÓN -->
+  <div class="lectura lectura--carto">
+  <div class="ensayo">
+    <section class="capas" data-lamina="Cartografía de contribución" aria-labelledby="capas-titulo">
+      <h2 class="titulo" id="capas-titulo">Cartografía de contribución</h2>
+      <p>Acompañamiento de diseño con IAG: de los actores al núcleo de la tesis (medIAG).</p>
       <p>Situación por documentar: un estudiante decide cómo incorporar IAG a un encargo de moda, gráfico o digital, antes de su entrega. La disposición por capas distingue planos de análisis; no representa una cadena causal demostrada.</p>
 
       <div class="capas__cuerpo">
         <article class="paso" data-paso="1">
           <h3>01 Actores</h3>
-          <p>Quiénes intervienen en el episodio de decisión.</p>
+          <p>Quiénes intervienen en el episodio de decisión, y qué necesita cada uno.</p>
           <ul class="lista">
-          <li><button type="button" data-nodo="estudiante"><i class="punto lima"></i><strong>Estudiante de diseño</strong> <span>Usuario</span></button></li>
-          <li><button type="button" data-nodo="docente"><i class="punto azul"></i><strong>Docente del taller</strong> <span>Operador</span></button></li>
-          <li><button type="button" data-nodo="escuela"><i class="punto negro"></i><strong>Escuela o carrera</strong> <span>Cliente</span></button></li>
-          <li><button type="button" data-nodo="comite"><i class="punto rojo"></i><strong>Comité de ética</strong> <span>Regulador</span></button></li>
-          <li><button type="button" data-nodo="ti"><i class="punto gris"></i><strong>TI de la escuela</strong> <span>Mantenedor y proveedor</span></button></li>
-          <li><button type="button" data-nodo="comision"><i class="punto ambar"></i><strong>Comisión evaluadora</strong> <span>Afectado</span></button></li>
+          <li><button type="button" data-nodo="estudiante"><i class="punto lleno"></i><strong>Estudiante de diseño</strong> <span>Usuario. Formular, sostener y fundamentar sus decisiones.</span></button></li>
+          <li><button type="button" data-nodo="docente"><i class="punto lleno"></i><strong>Docente del taller</strong> <span>Operador. Acompañar el proceso y resguardar la capacidad creativa.</span></button></li>
+          <li><button type="button" data-nodo="escuela"><i class="punto lleno"></i><strong>Escuela o carrera</strong> <span>Cliente. Que sus estudiantes no deleguen su capacidad cognitiva.</span></button></li>
+          <li><button type="button" data-nodo="comite"><i class="punto lleno"></i><strong>Comité de ética</strong> <span>Regulador. Consentimiento informado y datos protegidos (Ley 21.719).</span></button></li>
+          <li><button type="button" data-nodo="ti"><i class="punto lleno"></i><strong>TI de la escuela</strong> <span>Mantenedor y proveedor. Un servidor y un modelo que pueda operar y mantener.</span></button></li>
+          <li><button type="button" data-nodo="comision"><i class="punto lleno"></i><strong>Comisión evaluadora</strong> <span>Afectado. Evaluar el proceso y validar la autoría.</span></button></li>
           </ul>
         </article>
 
@@ -68,18 +178,18 @@
           <li><button type="button" data-nodo="vacio"><strong>Vacío que esta tesis releva [V]</strong> <span>Ninguna política distingue el trabajo proyectual (diseño, moda, arquitectura) de otra producción académica.</span></button></li>
           </ul>
           <ul class="lista">
-          <li><button type="button" data-nodo="uch"><i class="punto azul"></i><strong>UCH · UTEM · UV</strong> <span>Sin declarar: sin sanción / expulsión. Racionalismo e industria</span></button></li>
-          <li><button type="button" data-nodo="pucv"><i class="punto azul"></i><strong>PUCV</strong> <span>Sin declarar: falta. Observación y poesía (Alberto Cruz)</span></button></li>
-          <li><button type="button" data-nodo="utfsm"><i class="punto ambar"></i><strong>UTFSM</strong> <span>Sin reglas de declaración. Tecnocientífica</span></button></li>
-          <li><button type="button" data-nodo="puc"><i class="punto rojo"></i><strong>PUC</strong> <span>Sin autorización: fraude. Diseño integral y estratégico</span></button></li>
-          <li><button type="button" data-nodo="uai"><i class="punto rojo"></i><strong>UAI</strong> <span>Sin cita / autorización: infracción. Tecnocientífica comercial</span></button></li>
-          <li><button type="button" data-nodo="udd"><i class="punto rojo"></i><strong>UDD</strong> <span>Sin autorización: infracción. Sin cita: falta grave. Mercado e innovación</span></button></li>
-          <li><button type="button" data-nodo="uct"><i class="punto rojo"></i><strong>UCT</strong> <span>Sin cita: falta grave. Artesanía</span></button></li>
-          <li><button type="button" data-nodo="utal"><i class="punto gris"></i><strong>UTAL</strong> <span>No vigente. Territorio / diseño local</span></button></li>
-          <li><button type="button" data-nodo="ubb"><i class="punto gris"></i><strong>UBB</strong> <span>No vigente. Materia situada (madera)</span></button></li>
-          <li><button type="button" data-nodo="udp"><i class="punto gris"></i><strong>UDP</strong> <span>No vigente (2026–2030). Crítica y cultura visual</span></button></li>
+          <li><button type="button" data-nodo="uch"><i class="punto lleno"></i><strong>UCH · UTEM · UV</strong> <span>UCH: declaración obligatoria en tesis. UV: presentarlo como propio es falta de integridad académica. UTEM: reglamento en elaboración. Racionalismo e industria</span></button></li>
+          <li><button type="button" data-nodo="pucv"><i class="punto lleno"></i><strong>PUCV</strong> <span>Sin citar: plagio. Observación y poesía (Alberto Cruz)</span></button></li>
+          <li><button type="button" data-nodo="utfsm"><i class="punto doble"></i><strong>UTFSM</strong> <span>Sin revisión propia ni declaración: puede afectar la integridad académica. Tecnocientífica</span></button></li>
+          <li><button type="button" data-nodo="puc"><i class="punto cruz"></i><strong>PUC</strong> <span>Sin autorización del docente: fraude. Diseño integral y estratégico</span></button></li>
+          <li><button type="button" data-nodo="uai"><i class="punto medio"></i><strong>UAI</strong> <span>Sin autorización del docente: infracción grave. Tecnocientífica comercial</span></button></li>
+          <li><button type="button" data-nodo="udd"><i class="punto medio"></i><strong>UDD</strong> <span>Sin autorización del docente: infracción académica grave o reiterada. Mercado e innovación</span></button></li>
+          <li><button type="button" data-nodo="uct"><i class="punto hueco"></i><strong>UCT</strong> <span>Por verificar. Artesanía</span></button></li>
+          <li><button type="button" data-nodo="utal"><i class="punto hueco"></i><strong>UTAL</strong> <span>Por verificar. Territorio / diseño local</span></button></li>
+          <li><button type="button" data-nodo="ubb"><i class="punto hueco"></i><strong>UBB</strong> <span>Por verificar. Materia situada (madera)</span></button></li>
+          <li><button type="button" data-nodo="udp"><i class="punto hueco"></i><strong>UDP</strong> <span>Orientaciones docentes: recomienda citar el uso. Crítica y cultura visual</span></button></li>
           </ul>
-          <p class="clave">Postura ante la IAG: <i class="punto azul"></i>reguladora, <i class="punto ambar"></i>promotora, <i class="punto rojo"></i>prohibitiva o promotora y punitiva, <i class="punto gris"></i>no vigente.</p>
+          <p class="clave">Postura ante la IAG: <i class="punto lleno"></i>reguladora, <i class="punto doble"></i>promotora, <i class="punto cruz"></i>prohibitiva, <i class="punto medio"></i>promotora y punitiva, <i class="punto hueco"></i>sin norma vigente o por verificar. <a href="#cuadrantes">Ver las posturas en cuadrantes</a></p>
         </article>
 
         <article class="paso" data-paso="3">
@@ -137,28 +247,133 @@
           </dl>
           <p class="clave">Estatuto de lo afirmado: E evidencia publicada, O observación docente preliminar, I interpretación o modelo propuesto, H hipótesis de intervención, V vacío por investigar.</p>
           <p class="clave">Fuentes: F1 Crismond y Adams 2012, F2 Wadinambiarachchi et al. 2024, F3 Anderson et al. 2024, F4 Stadler et al. 2024, F5 Fan et al. 2025, F6 Lee et al. 2025, F7 Schön y Wiggins 1992.</p>
-          <p class="clave">Versión interactiva de la cartografía v3.0, 11 de diciembre de 2026. <a href="cartografia-mediag.png" target="_blank" rel="noopener">Ver el esquema original</a></p>
+          <p class="clave">Versión interactiva de la cartografía v3.0, 11 de diciembre de 2026. <a href="cartografia-mediag.png" target="_blank" rel="noopener">Ver el esquema original (v3.0, anterior a la revisión de las posturas)</a></p>
         </article>
 
       </div>
     </section>
-
-    <p>Consideramos que <mark data-tema="Enseñanza del diseño">no necesitamos formar estudiantes que sólo sepan utilizar herramientas, sino formar profesionales que comprendan las posibilidades que les aporta la tecnología</mark>, sistematizando las decisiones, los inputs, […]</p>
-
-    <footer>
-      <p>Desarrollado por Javiera Alvear S, Matías Pezoa P y Felipe Roa R para el Taller de contribución, Magíster en Ciencias del Diseño, UAI en verano 2026 de Nicolás Díaz Bejarano, Tomas Folch y Tomas Carbonell.</p>
-      <p>La relación entre texto y mapa toma como referencia <a href="https://decay.connie.surf" target="_blank" rel="noopener">The Organic Web</a>, de Connie Liu.</p>
-    </footer>
-  </main>
-
-  <aside class="mapa" aria-label="Referencias">
-    <button type="button" class="vista" aria-pressed="false">Ver lista</button>
-    <svg class="hilos" aria-hidden="true"></svg>
-    <div class="temas"><p class="aviso">Cargando referencias…</p></div>
+  </div>
+  <aside class="panel-carto" aria-label="Cartografía por capas">
     <div class="carto"><svg viewBox="0 0 1000 1130" aria-hidden="true"></svg></div>
   </aside>
+  </div>
+
+  <section class="banda" data-lamina="Las universidades" id="cuadrantes">
+    <h2 class="titulo">Cómo responden las universidades</h2>
+    <p class="entrada rise">Doce universidades ante la IAG, ubicadas según la orientación que declara cada escuela.</p>
+    <div class="cuadrantes" data-grupo>
+      <svg class="cuadrantes__hilos" aria-hidden="true"></svg>
+      <ul class="posturas">
+        <li class="rise" data-us="pucv"><h3><i class="punto lleno"></i>Reguladora</h3><p>Sin citar: plagio</p><p class="quienes">PUCV</p></li>
+        <li class="rise" data-us="uch"><h3><i class="punto lleno"></i>Reguladora</h3><p>Presentarlo como propio: falta de integridad académica</p><p class="quienes">UV</p></li>
+        <li class="rise" data-us="uch"><h3><i class="punto lleno"></i>Reguladora</h3><p>Declaración obligatoria en tesis. No indica sanción</p><p class="quienes">UCH</p></li>
+        <li class="rise" data-us="uch"><h3><i class="punto hueco"></i>En elaboración</h3><p>Lineamientos y reglamento en curso</p><p class="quienes">UTEM</p></li>
+        <li class="rise" data-us="udp"><h3><i class="punto hueco"></i>Orienta a docentes</h3><p>Recomienda citar el uso. No indica sanción</p><p class="quienes">UDP</p></li>
+        <li class="rise" data-us="ubb utal uct"><h3><i class="punto hueco"></i>Por verificar</h3><p>Sin documento público encontrado</p><p class="quienes">UBB, UTAL, UCT</p></li>
+      </ul>
+      <div class="plano-xy">
+        <span class="eje eje--n">Normativo</span><span class="eje eje--s">Autónomo</span><span class="eje eje--o">Bien común</span><span class="eje eje--e">Valor de mercado</span>
+        <button type="button" class="uni" data-u="pucv" style="left:38%;top:10%"><i class="punto lleno"></i><strong>PUCV</strong><span>Observación y poesía (Alberto Cruz)</span></button>
+        <button type="button" class="uni" data-u="uch" style="left:25%;top:25%"><i class="punto lleno"></i><strong>UCH · UTEM · UV</strong><span>Racionalismo e industria</span></button>
+        <button type="button" class="uni" data-u="ubb" style="left:36%;top:41%"><i class="punto hueco"></i><strong>UBB</strong><span>Materia situada (madera)</span></button>
+        <button type="button" class="uni" data-u="udp" style="left:35%;top:58%"><i class="punto hueco"></i><strong>UDP</strong><span>Crítica y cultura visual</span></button>
+        <button type="button" class="uni" data-u="utal" style="left:19%;top:69%"><i class="punto hueco"></i><strong>UTAL</strong><span>Territorio / diseño local</span></button>
+        <button type="button" class="uni" data-u="uct" style="left:19%;top:82%"><i class="punto hueco"></i><strong>UCT</strong><span>Artesanía</span></button>
+        <button type="button" class="uni" data-u="puc" style="left:69%;top:21%"><i class="punto cruz"></i><strong>PUC</strong><span>Diseño integral y estratégico</span></button>
+        <button type="button" class="uni" data-u="utfsm" style="left:64%;top:42%"><i class="punto doble"></i><strong>UTFSM</strong><span>Tecnocientífica</span></button>
+        <button type="button" class="uni" data-u="uai" style="left:79%;top:72%"><i class="punto medio"></i><strong>UAI</strong><span>Tecnocientífica comercial</span></button>
+        <button type="button" class="uni" data-u="udd" style="left:87%;top:87%"><i class="punto medio"></i><strong>UDD</strong><span>Mercado e innovación</span></button>
+      </div>
+      <ul class="posturas posturas--der">
+        <li class="rise" data-us="puc"><h3><i class="punto cruz"></i>Prohibitiva</h3><p>Sin autorización del docente: fraude</p><p class="quienes">PUC</p></li>
+        <li class="rise" data-us="utfsm"><h3><i class="punto doble"></i>Promotora</h3><p>Sin revisión propia ni declaración: puede afectar la integridad académica</p><p class="quienes">UTFSM</p></li>
+        <li class="rise" data-us="uai"><h3><i class="punto medio"></i>Promotora y punitiva</h3><p>Sin autorización del docente: infracción grave</p><p class="quienes">UAI</p></li>
+        <li class="rise" data-us="udd"><h3><i class="punto medio"></i>Promotora y punitiva</h3><p>Sin autorización del docente: infracción académica grave o reiterada</p><p class="quienes">UDD</p></li>
+      </ul>
+    </div>
+    <table class="matriz matriz--unis" data-grupo>
+      <thead><tr><th scope="col">Universidad</th><th scope="col">Causal</th><th scope="col">Consecuencia</th></tr></thead>
+      <tbody>
+        <tr class="rise"><th scope="row"><a href="https://integridadacademica.uc.cl/wp-content/uploads/2024/01/POLITICA_IA_Estudiantes_WEB-1.pdf" target="_blank" rel="noopener">PUC</a></th><td data-col="Causal">Sin autorización del docente</td><td data-col="Consecuencia">Fraude, dentro de las “faltas a la integridad académica”</td></tr>
+        <tr class="rise"><th scope="row"><a href="https://www.uai.cl/cuerpo-academico/desarrollo-academico/guia-inteligencia-artificial-estudiantes" target="_blank" rel="noopener">UAI</a></th><td data-col="Causal">Sin autorización del docente</td><td data-col="Consecuencia">Infracción grave</td></tr>
+        <tr class="rise"><th scope="row"><a href="https://udd.cl/wp-content/uploads/2025/03/dr-n26-25-regl-disciplina-marzo-2025.pdf" target="_blank" rel="noopener">UDD</a></th><td data-col="Causal">Sin autorización del docente</td><td data-col="Consecuencia">Infracción académica grave o reiterada</td></tr>
+        <tr class="rise"><th scope="row"><a href="https://pucv.cl/pucv/site/docs/20240105/20240105160751/politica_de_integridad_academica_pucv.pdf" target="_blank" rel="noopener">PUCV</a></th><td data-col="Causal">Sin citar</td><td data-col="Consecuencia">Plagio</td></tr>
+        <tr class="rise"><th scope="row"><a href="https://ufvita.uv.cl/images/Publicaciones/Guia%20uso%20IA%20UFVITA_estudiantes.pdf" target="_blank" rel="noopener">UV</a></th><td data-col="Causal">Presentarlo como propio</td><td data-col="Consecuencia">Falta de integridad académica</td></tr>
+        <tr class="rise"><th scope="row"><a href="https://educacionadistancia.usm.cl/wp-content/uploads/2026/05/triptico_IAGen.pdf" target="_blank" rel="noopener">UTFSM</a></th><td data-col="Causal">Sin revisión propia ni declaración</td><td data-col="Consecuencia">“Puede afectar la integridad académica”</td></tr>
+        <tr class="rise"><th scope="row"><a href="https://uchile.cl/informacion-y-bibliotecas/lineamientos-uso-ia-en-tesis" target="_blank" rel="noopener">UCH</a></th><td data-col="Causal">Debe declararse en tesis</td><td data-col="Consecuencia">No indica sanción</td></tr>
+        <tr class="rise"><th scope="row"><a href="https://desarrollodocente.udp.cl/cms/wp-content/uploads/2024/08/Orientaciones-IA_V2.pdf" target="_blank" rel="noopener">UDP</a></th><td data-col="Causal">Recomienda citar</td><td data-col="Consecuencia">No indica sanción</td></tr>
+        <tr class="rise"><th scope="row"><a href="https://vrac.utem.cl/DTEAC/2026/07/02/utem-impulsa-una-estrategia-institucional-para-la-incorporacion-etica-y-responsable-de-la-inteligencia-artificial-en-los-procesos-formativos/" target="_blank" rel="noopener">UTEM</a></th><td data-col="Causal">Reglamento en elaboración</td><td data-col="Consecuencia">Reglamento en elaboración</td></tr>
+        <tr class="rise"><th scope="row">UCT, UTAL, UBB</th><td data-col="Causal">Por verificar</td><td data-col="Consecuencia">Por verificar</td></tr>
+      </tbody>
+    </table>
+    <p class="fuente">Causal y consecuencia según el documento enlazado de cada universidad. Consulta: diciembre de 2026. La postura y la ubicación en los cuadrantes son lectura del equipo.</p>
+  </section>
+
+  <!-- PÁGINA 9. BIBLIOGRAFÍA, REFERENCIAS Y DECLARACIÓN DE USO DE IA -->
+  <section class="banda" data-lamina="Referencias y uso de IA">
+    <h2 class="titulo">Bibliografía y referencias</h2>
+    <!-- La lista se arma sola desde referencias.csv -->
+    <ol class="biblio"><li>Cargando referencias…</li></ol>
+    <h2 class="titulo titulo--segundo">Declaración de uso de IA</h2>
+    <div class="declara">
+      <p>Se usó Claude (Anthropic), a través de Claude Code, en diciembre de 2026 para programar este sitio, adaptar a la web la gráfica y el movimiento de la presentación medIAG, convertir la cartografía en una versión interactiva, corregir la ortografía y la puntuación del borrador, buscar referencias y contrastar las posturas de las universidades con sus documentos públicos.</p>
+      <!-- Completar por el equipo: otros usos de IA en la investigación o la escritura, si los hubo. -->
+    </div>
+  </section>
+
+  <footer class="cierre" data-lamina="Créditos">
+    <p class="cover-title" aria-hidden="true"><span class="orig">medIAG</span></p>
+    <p>Desarrollado por Javiera Alvear S, Matías Pezoa P y Felipe Roa R para el Taller de contribución, Magíster en Ciencias del Diseño, UAI en verano 2026 de Nicolás Díaz Bejarano, Tomas Folch y Tomas Carbonell.</p>
+    <p>La relación entre texto y mapa toma como referencia <a href="https://decay.connie.surf" target="_blank" rel="noopener">The Organic Web</a>, de Connie Liu.</p>
+  </footer>
+
+  <!-- PECHAKUCHA: 20 láminas, se pasan a mano. 1 a 4 el proyecto, 5 a 12 módulo 1, 13 a 20 módulo 2.
+       Los textos se editan aquí. data-clon copia un esquema de la página; data-carto muestra ese paso de la cartografía. -->
+  <section id="pk" aria-label="Pechakucha" hidden>
+    <article class="lam lam--cover" data-n="1" data-mod="El proyecto" data-t="Portada"><p class="cover-lam">medIAG</p><p class="portada__bajada">Metodología para el uso consciente y consistente de IAG en procesos en aprendizaje de carreras proyectuales</p><p class="portada__autores">Javiera Alvear S · Matías Pezoa P · Felipe Roa R</p></article>
+    <article class="lam" data-n="2" data-mod="El proyecto" data-t="El desafío"><h2 class="lam__t">El desafío</h2><div class="lam__c"><p class="frase">Fortalecer <b>la autoría del razonamiento de diseño</b> de los estudiantes, a través de un sistema que <b>registre sus decisiones y evite la delegación cognitiva</b>, por medio de una plataforma de archivo, seguimiento y evidencia</p></div></article>
+    <article class="lam" data-n="3" data-mod="El proyecto" data-t="La brecha"><h2 class="lam__t">La brecha</h2><div class="lam__c"><p class="frase"><b>Ninguna herramienta registra cómo el estudiante llega a sus decisiones de diseño</b>, ni de dónde viene cada imagen, referente o prototipo.</p></div></article>
+    <article class="lam" data-n="4" data-mod="El proyecto" data-t="Cómo responde medIAG"><h2 class="lam__t">Cómo responde medIAG</h2><div class="lam__c"><p class="entrada">Lo que propone la IA nunca llega directo al estudiante: primero lo revisan las reglas.</p><div data-clon=".flujo"></div></div></article>
+    <article class="lam" data-n="5" data-mod="Contribución a escala del proyecto" data-t="Ley de IA y permisología"><h2 class="lam__t">Ley de IA y permisología</h2><div class="lam__c"><p class="frase"><b>“Todo chileno que quiera innovar con IA lo podrá hacer sin pasar por ningún tipo de permisología. Ese es el punto clave, el corazón de la ley”</b>, señala la ministra Ximena Lincolao.</p></div></article>
+    <article class="lam" data-n="6" data-mod="Contribución a escala del proyecto" data-t="Tecnooptimismo"><h2 class="lam__t">Tecnooptimismo</h2><div class="lam__c"><p class="frase"><b>Pasamos por alto condiciones de seguridad, integridad académica, juicios de valor</b>, y cientos de posibilidades que probablemente aún desconocemos</p></div></article>
+    <article class="lam" data-n="7" data-mod="Contribución a escala del proyecto" data-t="Nativos digitales"><h2 class="lam__t">Nativos digitales</h2><div class="lam__c"><p class="frase">Entienden la interfaz, pero esa experiencia <b>no se traduce en tener un conocimiento tecnológico, ni ser críticos o autónomos en su uso</b></p></div></article>
+    <article class="lam" data-n="8" data-mod="Contribución a escala del proyecto" data-t="Enseñanza del diseño"><h2 class="lam__t">Enseñanza del diseño</h2><div class="lam__c"><p class="frase"><b>La interdisciplinariedad</b> que diluye la relevancia disciplinar del diseño y <b>la dispersión curricular</b> que hace acumular conocimientos con oportunidades poco realistas en un mercado laboral</p></div></article>
+    <article class="lam" data-n="9" data-mod="Contribución a escala del proyecto" data-t="Producir o conocer"><h2 class="lam__t">Producir o conocer</h2><div class="lam__c"><p class="frase">La capacidad de <b>producción</b> versus el desarrollar <b>conocimiento</b></p></div></article>
+    <article class="lam" data-n="10" data-mod="Contribución a escala del proyecto" data-t="Proceso proyectual e IAG"><h2 class="lam__t">Proceso proyectual e IAG</h2><div class="lam__c"><p class="frase">Quedan postergadas acciones propias de carreras proyectuales: <b>iterar, exponer fricciones, equivocarse, explorar, reformular, contradecirse, sostener</b></p></div></article>
+    <article class="lam" data-n="11" data-mod="Contribución a escala del proyecto" data-t="Evidencia de la necesidad"><h2 class="lam__t">Evidencia de la necesidad</h2><div class="lam__c" data-clon=".evidencia"></div></article>
+    <article class="lam" data-n="12" data-mod="Contribución a escala del proyecto" data-t="Matriz de contribución"><h2 class="lam__t">Matriz de contribución</h2><div class="lam__c" data-clon=".matriz"></div></article>
+    <article class="lam" data-n="13" data-mod="El mundo que construye el proyecto" data-t="Dónde se delega en la IAG"><h2 class="lam__t">Dónde se delega en la IAG</h2><div class="lam__c" data-clon=".linea"></div></article>
+    <article class="lam" data-n="14" data-mod="El mundo que construye el proyecto" data-t="Tres cruces"><h2 class="lam__t">Tres cruces</h2><div class="lam__c" data-clon=".brecha"></div></article>
+    <article class="lam" data-n="15" data-mod="El mundo que construye el proyecto" data-t="Actores"><h2 class="lam__t">Actores</h2><div class="lam__c lam__c--carto" data-carto="1"><p class="frase">Quiénes intervienen en el episodio de decisión</p></div></article>
+    <article class="lam" data-n="16" data-mod="El mundo que construye el proyecto" data-t="Cómo responden las universidades"><h2 class="lam__t">Cómo responden las universidades</h2><div class="lam__c" data-clon=".cuadrantes"></div></article>
+    <article class="lam" data-n="17" data-mod="El mundo que construye el proyecto" data-t="Papel de la IAG"><h2 class="lam__t">Papel de la IAG</h2><div class="lam__c lam__c--carto" data-carto="4"><p class="frase">Señalar ambigüedades, sugerir enfoques, proponer variaciones, formular objeciones</p></div></article>
+    <article class="lam" data-n="18" data-mod="El mundo que construye el proyecto" data-t="Decisión humana"><h2 class="lam__t">Decisión humana</h2><div class="lam__c lam__c--carto" data-carto="5"><p class="frase"><b>Lo que la persona conserva y revisa</b></p></div></article>
+    <article class="lam" data-n="19" data-mod="El mundo que construye el proyecto" data-t="Tres reglas"><h2 class="lam__t">Tres reglas</h2><div class="lam__c" data-clon=".cajas--reglas"></div></article>
+    <article class="lam" data-n="20" data-mod="El mundo que construye el proyecto" data-t="Núcleo de la tesis"><h2 class="lam__t">Núcleo de la tesis</h2><div class="lam__c lam__c--carto" data-carto="6"><p class="frase">Acompañar a quien diseña a pasar de recibir propuestas generadas a <b>formular y defender ideas propias, con autonomía progresiva</b></p></div></article>
+  </section>
+
+  <svg id="vinculos" aria-hidden="true"></svg>
+  <div id="ficha" role="dialog" aria-label="Dónde aparece" hidden></div>
+
+  <div id="avance"><i></i></div>
+  <nav id="barra" aria-label="Recorrido">
+    <div class="barra__modo"><button type="button" id="bLectura" aria-pressed="true">Lectura</button><button type="button" id="bPecha" aria-pressed="false">Pechakucha</button></div>
+    <div class="barra__pos"><span id="seccion"></span></div>
+    <div class="barra__nav">
+      <button type="button" id="bIndice">Índice</button>
+      <button type="button" id="bMotion" aria-pressed="true">Motion: sí</button>
+      <button type="button" id="bAntes" aria-label="Anterior">←</button>
+      <span id="cuenta"></span>
+      <button type="button" id="bLuego" aria-label="Siguiente">→</button>
+    </div>
+  </nav>
+  <dialog id="indice" aria-label="Índice"><button type="button" id="bCerrar">Cerrar</button><p id="pista">Cada línea une conceptos que aparecen juntos</p><div class="red"><svg></svg></div></dialog>
 
   <script src="cartografia.js"></script>
   <script src="contribucion.js"></script>
+  <script src="conceptos.js"></script>
+  <script src="pechakucha.js"></script>
+  <script src="indice.js"></script>
+  <script src="movimiento.js"></script>
 </body>
 </html>

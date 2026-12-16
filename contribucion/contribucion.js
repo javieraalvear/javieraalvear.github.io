@@ -5,7 +5,6 @@
   var cont = mapa.querySelector('.temas');
   var svg = mapa.querySelector('.hilos');
   var hilo = document.querySelector('.hilo path');
-  var capas = document.querySelector('.capas');
   var vista = mapa.querySelector('.vista');
   var marcas = Array.from(document.querySelectorAll('mark[data-tema]'));
   var celular = window.matchMedia('(max-width: 900px)');
@@ -42,9 +41,24 @@
     return e;
   }
 
+  function bibliografia(datos) {
+    var ol = document.querySelector('.biblio'), vistos = new Set();
+    ol.textContent = '';
+    datos.filter(function (d) { return d.titulo && !vistos.has(d.titulo) && vistos.add(d.titulo); })
+      .sort(function (a, b) { return (a.autor || a.titulo).localeCompare(b.autor || b.titulo, 'es'); })
+      .forEach(function (d) {
+        var li = crear('li', '', (d.autor || '') + ' (' + (d.anio || 's. f.') + '). '), t = crear(d.url ? 'a' : 'span', '', d.titulo);
+        if (d.url) { t.href = d.url; t.target = '_blank'; t.rel = 'noopener'; }
+        li.append(t, '.'); ol.append(li);
+      });
+  }
+
   function construir(datos) {
     cont.textContent = '';
+    bibliografia(datos);
+    window.referencias = datos;
     datos.forEach(function (d) {
+      if (d.tema[0] === '@') return; // solo bibliografía: @Nombre de la sección donde se cita
       if (!temas.has(d.tema)) temas.set(d.tema, { refs: [] });
       if (d.titulo) temas.get(d.tema).refs.push(d);
     });
@@ -155,24 +169,10 @@
     dibujar();
   }
 
-  // mientras se lee la cartografía, el panel muestra las capas en vez de las referencias
-  function enCartografia() {
-    var r = capas && !celular.matches && capas.getBoundingClientRect();
-    var si = !!r && r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.5;
-    if (si && !mapa.classList.contains('con-carto')) mapa.scrollTop = 0;
-    mapa.classList.toggle('con-carto', si);
-    return si;
-  }
-
   function actualizar() {
     cuadro = 0;
-    if (enCartografia()) {
-      if (marcaActiva) { marcaActiva = null; temaActivo = null; pintar(); }
-      return;
-    }
     var meta = innerHeight * LINEA, mejor = null, dist = Infinity;
     marcas.forEach(function (m) { var d = Math.abs(centro(m) - meta); if (d < dist) { dist = d; mejor = m; } });
-    if (window.scrollY < 5 && marcas.length) mejor = marcas[0]; // arriba del todo, siempre la primera frase
     if (mejor !== marcaActiva) { marcaActiva = mejor; temaActivo = mejor && mejor.dataset.tema; pintar(); }
     else dibujar();
   }
