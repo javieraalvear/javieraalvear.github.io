@@ -82,8 +82,8 @@
   var SALTOS = [['1.2', '2.1'], ['2.3', '2.2', 1], ['3.4', '3.3', 1]];
   var LAMINA = { x: 0, y: -440, w: 1000, h: 885 };
   // qué capas del esquema se ven; el resto aparece al pasar el mouse por cada paso
-  var VER = { desc: false, pc: false, lectura: false, vueltas: true, correcciones: true, registro: true };
-  var CAPAS_VER = [['desc', 'Descripción'], ['pc', 'Proceso cognitivo'], ['lectura', 'Segunda lectura'], ['vueltas', 'Vueltas atrás'], ['correcciones', 'Correcciones docentes'], ['registro', 'Registro del proceso']];
+  var VER = { desc: true, pc: true, lectura: true, vueltas: true, registro: true };
+  var CAPAS_VER = [['desc', 'Descripción'], ['lectura', 'Segunda lectura'], ['vueltas', 'Iteraciones'], ['registro', 'Registro del proceso'], ['pc', 'Proceso cognitivo']];
   var GRUPOS = { aut: ['puc', 'uai', 'udd'], cit: ['uch', 'pucv', 'utfsm', 'udp'], ver: ['ubb', 'utal', 'uct'] };
   // los nombres van fuera de la cuadrícula, en el extremo de cada eje
   var EJES = [['Normativo', 490, -466, 'middle'], ['Autónomo', 490, 498, 'middle'], ['Bien|común', 104, -5, 'end'], ['Valor de|mercado', 876, -5, 'start']];
@@ -118,8 +118,8 @@
       for (var gr in GRUPOS) GRUPOS[gr].slice(1).forEach(function (b, j) { marco.hilos.push({ a: GRUPOS[gr][j], b: b, p: el('path', { 'class': 'union union--' + gr }, g) }); });
       marco.rotulos = EJES.map(function (e) { var t = el('text', { x: e[1], y: e[2], 'text-anchor': e[3], 'class': 'eje-t' }, marco.ejes); e[0].split('|').forEach(function (l, j) { el('tspan', { x: e[1], y: e[2] + j * 42 }, t).textContent = l; }); return t; });
       var v = el('g', { 'class': 'vacio nodo' }, g);
-      el('rect', { x: -140, y: -50, width: 280, height: 100 }, v);
-      ['Vacío legal detectado,', 'no es aplicado a carreras', 'creativas proyectuales'].forEach(function (l, j) { el('text', { x: 0, y: -19 + j * 27, 'text-anchor': 'middle' }, v).textContent = l; });
+      el('rect', { x: -38, y: -26, width: 76, height: 52 }, v);
+      el('text', { x: 0, y: 8, 'text-anchor': 'middle' }, v).textContent = '[V]';
       registrar({ id: 'vacio', x: 0.17, y: 0 }, v, i);
       nodos.vacio.g2 = [CUADRO.x + CUADRO.w / 2, CUADRO.y + CUADRO.h / 2];
     }
@@ -137,11 +137,10 @@
       n.texto.forEach(function (l, j) { el('tspan', { x: x, dy: j ? 21 : 0 }, tx).textContent = l; });
       el('circle', { cx: x, cy: y, r: 26, fill: 'transparent' }, ng);
       registrar(n, ng, i);
-      if (fr) { // nombre y consecuencia, solo con la capa abierta
+      if (fr) { // el nombre, solo con la capa abierta; la consecuencia se lee a la izquierda
         var ab = el('g', { 'class': 'de-frente' }, ng), o = nodos[n.id];
         o.g2 = [CUADRO.x + fr[0] / 100 * CUADRO.w, CUADRO.y + fr[1] / 100 * CUADRO.h]; o.iso = tx; o.ab = ab; o.cuad = (fr[0] > 50 ? '1' : '0') + (fr[1] > 50 ? '1' : '0');
         el('text', { x: 0, y: 42, 'text-anchor': 'middle', 'class': 'uni-n' }, ab).textContent = n.texto[0];
-        fr[2].split('|').forEach(function (l, j) { el('text', { x: 0, y: 66 + j * 22, 'text-anchor': 'middle', 'class': 'uni-c' + (fr[3] ? ' alerta' : '') }, ab).textContent = l; });
         if (fr[3]) el('circle', { r: 17, 'class': 'aro' }, ab);
       }
       var et = /^[pid](\d)$/.exec(n.id); if (et) { ng.classList.add('etapa'); ng.style.setProperty('--e', et[1]); ng.style.setProperty('--c', i); }
@@ -155,95 +154,108 @@
     el('path', { d: d, 'class': 'proc-linea ' + (clase || '') }, padre);
     el('path', { d: 'M-8 -4.5L0 0L-8 4.5', transform: 'translate(' + x + ' ' + y + ') rotate(' + ang + ')', 'class': 'proc-punta ' + (clase || '') }, padre);
   }
-  // estrella de seis puntas, como en Dónde se delega, delante del proceso cognitivo
-  function conEstrella(tx, padre, x, y, centrada) {
+  // estrella de seis puntas, como en Dónde se delega: marca el proceso cognitivo
+  function estrella(padre, x, y) {
     var r = 6.5, d = '';
-    for (var i = 0; i < 12; i++) { var a = -Math.PI / 2 + i * Math.PI / 6, q = i % 2 ? r * .42 : r; d += (i ? 'L' : 'M') + (Math.cos(a) * q).toFixed(2) + ' ' + (Math.sin(a) * q).toFixed(2); }
-    var largo = 0; try { largo = tx.getComputedTextLength(); } catch (e) {} if (!largo) largo = tx.textContent.length * 8.6;
-    var sx = centrada ? x - largo / 2 - 3 : x + r; tx.setAttribute('x', centrada ? x + 9 : x + 16);
-    el('path', { d: d + 'Z', transform: 'translate(' + (centrada ? sx + 9 - 8 : sx) + ' ' + (y - 6) + ')', 'class': 'proc-estrella' }, padre);
+    for (var i = 0; i < 12; i++) { var a = -Math.PI / 2 + i * Math.PI / 6, q = i % 2 ? r * .42 : r; d += (i ? 'L' : 'M') + (x + Math.cos(a) * q).toFixed(2) + ' ' + (y + Math.sin(a) * q).toFixed(2); }
+    el('path', { d: d + 'Z', 'class': 'proc-estrella' }, padre);
   }
   function construirProceso(capa, plano, grilla) {
-    // en computador ocupa todo el ancho de la pantalla; en celular, el ancho del esquema
+    // sin cajas, como el circuito de medIAG: cada etapa es un eje con un punto por paso y el texto suelto al lado
     var ancho = !celular.matches, X = ancho ? -290 : 0, AN = ancho ? 1580 : 1000;
-    var f = el('g', { 'class': 'proceso-frente' }), marcos = [], fondo = -330, cols = [], caja = {}, sep = ancho ? 36 : 24, A = (AN - 3 * sep) / 4, W = A - (ancho ? 36 : 20);
+    var f = el('g', { 'class': 'proceso-frente' }), fondo = -200, cols = [], caja = {}, sep = ancho ? 36 : 22, A = (AN - 3 * sep) / 4, SX = 13, TX = ancho ? 40 : 32, TW = A - TX - 6;
     capa.insertBefore(f, capa.querySelector('.nodo'));
-    var cc = Math.floor(W / (ancho ? 10.5 : 9.6)), ct = Math.floor(W / 8.4);
-    // título y correcciones docentes: texto suelto, unido a cada etapa con líneas punteadas
-    el('text', { x: X, y: -404, 'class': 'proc-cabeza' }, f).textContent = '03 Proceso';
-    el('text', { x: X, y: -374, 'class': 'proc-texto' }, f).textContent = 'Etapas proyectuales y procesos cognitivos';
-    var ley = el('text', { x: X, y: -346, 'class': 'proc-pc' }, f); ley.textContent = 'Proceso cognitivo'; conEstrella(ley, f, X, -346);
-    var cor = el('g', { 'class': 'proc-correcciones' + (VER.correcciones ? '' : ' apagada') }, f);
-    var lc = partir('Abren preguntas, tensionan el proyecto, apoyan elecciones, conducen y acompañan el proceso proyectual', ancho ? 62 : 44);
-    var cx = X + AN - Math.max.apply(null, lc.map(function (t) { return t.length; })) * 4.6, cy = -390 + (lc.length - 1) * 22;
-    el('text', { x: cx, y: -414, 'text-anchor': 'middle', 'class': 'proc-titulo' }, cor).textContent = 'Correcciones docentes';
-    lc.forEach(function (t, i) { el('text', { x: cx, y: -390 + i * 22, 'text-anchor': 'middle', 'class': 'proc-texto' }, cor).textContent = t; });
+    var cc = Math.floor(TW / (ancho ? 10.5 : 9.6)), ct = Math.floor(TW / 8.3);
+    // encabezado: titular, subtítulo y nomenclatura (la estrella cuelga en el margen)
+    var enc = el('g', { 'class': 'proc-encabezado' }, f);
+    el('text', { x: X, y: -428, 'class': 'proc-cabeza' }, enc).textContent = '03 Proceso';
+    el('text', { x: X, y: -398, 'class': 'proc-texto' }, enc).textContent = 'Etapas proyectuales y procesos cognitivos';
+    el('text', { x: X, y: -372, 'class': 'proc-pc' }, enc).textContent = 'Proceso cognitivo'; estrella(enc, X - 14, -378);
+    // correcciones docentes: fijas, al centro, bajo el encabezado; bajan a cada etapa con líneas punteadas
+    var cor = el('g', { 'class': 'proc-correcciones' }, f), cx = X + AN / 2;
+    var lc = partir('Abren preguntas, tensionan el proyecto, apoyan elecciones, conducen y acompañan el proceso proyectual', ancho ? 110 : 52);
+    el('text', { x: cx, y: -346, 'text-anchor': 'middle', 'class': 'proc-titulo' }, cor).textContent = 'Correcciones docentes';
+    lc.forEach(function (t, i) { el('text', { x: cx, y: -322 + i * 22, 'text-anchor': 'middle', 'class': 'proc-texto' }, cor).textContent = t; });
+    var ytop = -322 + (lc.length - 1) * 22 + 12, ye = ytop + 58; // ye: altura de los círculos de etapa
     PROCESO.forEach(function (et, k) {
-      var x0 = X + k * (A + sep), cg = el('g', { 'class': 'proc-col' + (k === 1 ? ' enfasis' : '') }, f); cols.push(cg);
-      el('path', { d: 'M' + cx + ' ' + (cy + 14) + 'C' + cx + ' ' + (cy + 34) + ' ' + (x0 + A / 2) + ' -365 ' + (x0 + A / 2) + ' -335', 'class': 'proc-linea vuelta' }, cor);
-      marcos.push(el('rect', { x: x0, y: -330, width: A, height: 773, 'class': 'proc-marco' }, cg));
-      if (k === 1) el('text', { x: x0 + A - 12, y: -312, 'text-anchor': 'end', 'class': 'proc-enfasis' }, cg).textContent = 'medIAG';
-      el('text', { x: x0 + A / 2, y: -298, 'text-anchor': 'middle', 'class': 'proc-titulo' }, cg).textContent = et[0];
-      el('text', { x: x0 + A / 2, y: -274, 'text-anchor': 'middle', 'class': 'proc-texto' }, cg).textContent = et[1];
-      var pasos = et[2].map(function (p) {
-        var l = [[partir(p[0], cc), 'proc-nombre', 28, 1], [partir(p[1], ct), 'proc-texto', 24, VER.desc], [partir(p[2], ct - 3), 'proc-pc', 23, VER.pc]], l2 = LECTURA2[p[0].split(' ')[0]];
+      var x0 = X + k * (A + sep), sx = x0 + SX, cg = el('g', { 'class': 'proc-col' + (k === 1 ? ' enfasis' : '') }, f); cols.push(cg);
+      el('path', { d: 'M' + cx + ' ' + ytop + 'C' + cx + ' ' + (ytop + 30) + ' ' + sx + ' ' + (ye - 40) + ' ' + sx + ' ' + (ye - 15), 'class': 'proc-linea vuelta' }, cor);
+      var eje = el('path', { 'class': 'proc-eje' }, cg);
+      el('circle', { cx: sx, cy: ye, r: 13, 'class': 'proc-etapa' }, cg);
+      el('text', { x: sx, y: ye + 5, 'text-anchor': 'middle', 'class': 'proc-num' }, cg).textContent = k + 1;
+      el('text', { x: x0 + TX, y: ye + 7, 'class': 'proc-titulo' }, cg).textContent = et[0];
+      el('text', { x: x0 + TX, y: ye + 31, 'class': 'proc-texto' }, cg).textContent = et[1];
+      if (k === 1) el('text', { x: x0 + TX + (ancho ? 112 : 100), y: ye + 4, 'class': 'proc-enfasis' }, cg).textContent = 'medIAG';
+      if (k > 1) flecha(f, 'M' + (x0 - sep + 2) + ' ' + ye + 'H' + (sx - 17), sx - 17, ye, 0);
+      var y = ye + 66, ult = ye;
+      et[2].forEach(function (p, j) {
+        var id = p[0].split(' ')[0], l = [[partir(p[0], cc), 'proc-nombre', 28, 1], [partir(p[1], ct), 'proc-texto', 24, VER.desc], [partir(p[2], ct), 'proc-pc', 23, VER.pc]], l2 = LECTURA2[id];
         if (l2) {
           l.push([partir(l2[0], ct), 'proc-op', 24, VER.lectura]);
-          l2[1].forEach(function (c) { l.push([partir(c[0] + ' (' + c[1] + ')', ct), 'proc-lit', 22, VER.lectura]); });
+          l2[1].forEach(function (c) { l.push([partir(c[0] + ' (' + c[1] + ')', Math.floor(ct * 1.08)), 'proc-lit', 22, VER.lectura]); });
         }
-        return { p: p, l: l, oculto: l.filter(function (x) { return !x[3]; }), h: 22 + l.reduce(function (s, x) { return s + (x[3] ? x[0].length * x[2] + 8 : 0); }, -8) };
+        var g = el('g', { 'class': 'proc-paso' + (p[3] ? ' destacado' : '') }, cg), ty = y, n = 0, tx = x0 + TX;
+        var toque = el('rect', { x: x0, y: y - 4, width: A, height: 10, 'class': 'proc-toque' }, g);
+        l.forEach(function (x) {
+          if (!x[3]) return; if (n++) ty += 6;
+          x[0].forEach(function (t, i) { ty += x[2]; el('text', { x: tx, y: ty - 7, 'class': x[1] }, g).textContent = t; if (x[1] === 'proc-pc' && !i) estrella(g, tx - 13, ty - 14); });
+        });
+        var ny = y + 14; el('circle', { cx: sx, cy: ny, r: 5.5, 'class': 'proc-punto' }, g); ult = ny;
+        toque.setAttribute('height', ty - y + 8);
+        var b = { x: tx, y: y, w: TW, h: ty - y, nx: sx, ny: ny }; caja[id] = b;
+        var oculto = l.filter(function (x) { return !x[3]; });
+        if (oculto.length) { g.addEventListener('pointerenter', function () { detalle(oculto, b, k); }); g.addEventListener('pointerleave', function () { detalle(null); }); }
+        y = ty + (ancho ? 26 : 20); fondo = Math.max(fondo, ty);
       });
-      var total = pasos.reduce(function (s, x) { return s + x.h; }, 0), hueco = Math.max(16, Math.min(40, (680 - total) / Math.max(1, pasos.length - 1))), y = -240;
-      pasos.forEach(function (q, j) {
-        var b = { x: x0 + (A - W) / 2, y: y, w: W, h: q.h }, g = el('g', { 'class': 'proc-caja' + (q.p[3] ? ' destacado' : '') }, cg);
-        el('rect', { x: b.x, y: b.y, width: W, height: q.h }, g);
-        var ty = b.y + 12, n = 0;
-        q.l.forEach(function (x) { if (x[3] && n++) ty += 8; if (x[3]) x[0].forEach(function (t, i) { ty += x[2]; var tx = el('text', { x: b.x + W / 2, y: ty - 6, 'text-anchor': 'middle', 'class': x[1] }, g); tx.textContent = t; if (x[1] === 'proc-pc' && !i) conEstrella(tx, g, b.x + W / 2, ty - 6, true); }); });
-        caja[q.p[0].split(' ')[0]] = b;
-        if (q.oculto.length) { g.addEventListener('pointerenter', function () { detalle(q, b, k); }); g.addEventListener('pointerleave', function () { detalle(null); }); }
-        if (j) flecha(cg, 'M' + (b.x + W / 2) + ' ' + (y - hueco) + 'V' + (y - 2), b.x + W / 2, y - 2, 90);
-        y += q.h + hueco; fondo = Math.max(fondo, b.y + q.h);
-      });
+      eje.setAttribute('d', 'M' + sx + ' ' + (ye + 13) + 'V' + ult);
       cg.addEventListener('pointerenter', function () { f.classList.add('con-etapa'); cg.classList.add('resalta'); });
       cg.addEventListener('pointerleave', function () { f.classList.remove('con-etapa'); cg.classList.remove('resalta'); });
-      if (k > 1) flecha(f, 'M' + (x0 - sep) + ' 40H' + (x0 - 2), x0 - 2, 40, 0);
     });
-    marcos.forEach(function (m) { m.setAttribute('height', fondo + 28 + 330); }); // el recuadro de cada etapa se ajusta a su contenido
     // registro del proceso: acompaña las cuatro etapas por debajo
-    var yr = fondo + 28 + 26, reg = el('g', { 'class': 'proc-registro' + (VER.registro ? '' : ' apagada') }, f);
+    var yr = fondo + 40, reg = el('g', { 'class': 'proc-registro' + (VER.registro ? '' : ' apagada') }, f);
     el('path', { d: 'M' + X + ' ' + yr + 'H' + (X + AN), 'class': 'proc-linea vuelta' }, reg);
-    cols.forEach(function (c, k) { var xm = X + k * (A + sep) + A / 2; el('path', { d: 'M' + xm + ' ' + (yr - 26) + 'V' + yr, 'class': 'proc-linea vuelta' }, reg); });
+    cols.forEach(function (c, k) { var xs = X + k * (A + sep) + SX; el('path', { d: 'M' + xs + ' ' + (yr - 22) + 'V' + yr, 'class': 'proc-linea vuelta' }, reg); });
     el('text', { x: X + AN / 2, y: yr + 32, 'text-anchor': 'middle', 'class': 'proc-titulo' }, reg).textContent = 'Registro del proceso';
     el('text', { x: X + AN / 2, y: yr + 56, 'text-anchor': 'middle', 'class': 'proc-texto' }, reg).textContent = 'Observaciones, acotaciones, cambios, gustos, focos, argumentos';
     // nunca se achica: si no cabe en la lámina, lo que sobra se recorre con el scroll del paso
     var sobra = Math.max(0, (VER.registro ? yr + 66 : fondo + 28) - 445);
+    // saltos entre pasos: hacia adelante, línea; iteraciones, arco punteado por la izquierda del eje
     SALTOS.forEach(function (s) {
-      var a = caja[s[0]], b = caja[s[1]], ay = a.y + a.h / 2, by = b.y + b.h / 2, g = el('g', { 'class': s[2] ? 'proc-vueltas' + (VER.vueltas ? '' : ' apagada') : '' }, f);
-      if (s[2]) { var bx = a.x - 24; flecha(g, 'M' + a.x + ' ' + ay + 'C' + bx + ' ' + ay + ' ' + bx + ' ' + by + ' ' + (b.x - 2) + ' ' + by, b.x - 2, by, 0, 'vuelta'); }
-      else { var m = (a.x + a.w + b.x) / 2; flecha(g, 'M' + (a.x + a.w) + ' ' + ay + 'C' + m + ' ' + ay + ' ' + m + ' ' + by + ' ' + (b.x - 2) + ' ' + by, b.x - 2, by, 0); }
+      var a = caja[s[0]], b = caja[s[1]], g = el('g', { 'class': s[2] ? 'proc-vueltas' + (VER.vueltas ? '' : ' apagada') : '' }, f);
+      if (s[2]) { var bx = a.nx - 26 - (a.ny - b.ny) * .08; flecha(g, 'M' + (a.nx - 7) + ' ' + a.ny + 'C' + bx + ' ' + a.ny + ' ' + bx + ' ' + b.ny + ' ' + (b.nx - 8) + ' ' + b.ny, b.nx - 8, b.ny, 0, 'vuelta'); }
+      else { var x1 = a.x + a.w - 4, m = (x1 + b.nx) / 2, ay = a.ny; flecha(g, 'M' + x1 + ' ' + ay + 'C' + m + ' ' + ay + ' ' + m + ' ' + b.ny + ' ' + (b.nx - 9) + ' ' + b.ny, b.nx - 9, b.ny, 0); }
     });
     // lo que está apagado aparece en una ficha al pasar por el paso
     var fi = el('g', { 'class': 'proc-ficha' }, f);
-    function detalle(q, b, k) {
-      fi.textContent = ''; fi.style.display = q ? '' : 'none'; if (!q) return;
-      var lin = []; q.oculto.forEach(function (x) { x[0].forEach(function (t) { lin.push([t, x[1]]); }); });
-      var w = W + 10, hh = 20 + lin.length * 22, x = k < 3 ? b.x + b.w + 14 : b.x - w - 14, y = b.y;
+    function detalle(oculto, b, k) {
+      fi.textContent = ''; fi.style.display = oculto ? '' : 'none'; if (!oculto) return;
+      var lin = []; oculto.forEach(function (x) { x[0].forEach(function (t, i) { lin.push([t, x[1], !i]); }); });
+      var w = TW + 30, hh = 22 + lin.length * 23, x = k < 3 ? b.x + b.w + 18 : b.x - w - 30, y = b.y;
       el('rect', { x: x, y: y, width: w, height: hh }, fi);
-      var pc = 0; lin.forEach(function (l, i) { var tx = el('text', { x: x + 14, y: y + 30 + i * 22, 'class': l[1] }, fi); tx.textContent = l[0]; if (l[1] === 'proc-pc' && !pc++) conEstrella(tx, fi, x + 14, y + 30 + i * 22); else if (l[1] === 'proc-pc') tx.setAttribute('x', x + 30); });
+      lin.forEach(function (l, i) { var yy = y + 30 + i * 23; el('text', { x: x + 28, y: yy, 'class': l[1] }, fi).textContent = l[0]; if (l[1] === 'proc-pc' && l[2]) estrella(fi, x + 15, yy - 7); });
     }
     detalle(null);
-    return { g: f, cols: cols, plano: plano, grilla: grilla, capa: capa, sobra: sobra };
+    return { g: f, cols: cols, plano: plano, grilla: grilla, capa: capa, sobra: sobra, X: X };
   }
   function rehacerProceso() {
-    proceso.g.remove(); var p = construirProceso(proceso.capa, proceso.plano, proceso.grilla); proceso.g = p.g; proceso.cols = p.cols; proceso.sobra = p.sobra; abrirProceso(); recorrer();
+    proceso.g.remove(); var p = construirProceso(proceso.capa, proceso.plano, proceso.grilla); proceso.g = p.g; proceso.cols = p.cols; proceso.sobra = p.sobra; proceso.X = p.X; abrirProceso(); recorrer();
   }
-  // botones para prender y apagar capas del esquema
+  // línea de capas: cada parada se prende o se apaga; arrastrar sobre la línea pinta varias seguidas
   var botonera = document.createElement('div'); botonera.className = 'proc-ver'; botonera.setAttribute('role', 'group'); botonera.setAttribute('aria-label', 'Capas del proceso');
+  var pintando = null;
+  function poner(b, v) { var k = b.dataset.capa; if (VER[k] === v) return; VER[k] = v; b.setAttribute('aria-pressed', v); rehacerProceso(); }
   CAPAS_VER.forEach(function (c) {
-    var b = document.createElement('button'); b.type = 'button'; b.textContent = c[1]; b.setAttribute('aria-pressed', VER[c[0]]);
-    b.addEventListener('click', function () { VER[c[0]] = !VER[c[0]]; b.setAttribute('aria-pressed', VER[c[0]]); rehacerProceso(); });
+    var b = document.createElement('button'); b.type = 'button'; b.dataset.capa = c[0]; b.setAttribute('aria-pressed', VER[c[0]]);
+    b.innerHTML = '<span class="parada" aria-hidden="true"></span><span class="rotulo"></span>'; b.lastChild.textContent = c[1];
+    b.addEventListener('pointerdown', function (e) { e.preventDefault(); pintando = !VER[c[0]]; poner(b, pintando); });
+    b.addEventListener('pointerenter', function () { if (pintando !== null) poner(b, pintando); });
+    b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); poner(b, !VER[c[0]]); } });
     botonera.append(b);
   });
+  window.addEventListener('pointerup', function () { pintando = null; });
+  botonera.addEventListener('pointerdown', function (e) { if (e.target === botonera) e.preventDefault(); });
+  // en pantallas táctiles el dedo no dispara pointerenter: se sigue con elementFromPoint
+  botonera.addEventListener('pointermove', function (e) { if (pintando === null || e.pointerType === 'mouse') return; var b = document.elementFromPoint(e.clientX, e.clientY); b = b && b.closest('.proc-ver button'); if (b) poner(b, pintando); });
   escena.append(botonera);
   function marca(g, x, y, forma) {
     var hueco = forma === 'hueco';
@@ -311,6 +323,7 @@
     var e = abiertoP; desplegar(proceso.plano, proceso.grilla, e, LAMINA);
     proceso.g.style.opacity = e; proceso.g.style.display = e < .02 ? 'none' : '';
     for (var j = 1; j <= 4; j++) nodos['p' + j].g.style.opacity = 1 - e;
+    if (e > .02) titular();
   }
   function abrir() {
     abrirProceso();
@@ -350,17 +363,17 @@
   function irAPaso(n) {
     if (n === paso) return;
     paso = n; fijar(null);
-    var alt = n === 2.5 ? [1330, 565] : n === 3 ? [1330, 1330, 565] : ALTURAS[Math.min(n, 6)], capa = Math.floor(n) - 1; // 2.5: marco institucional abierto de frente
+    var alt = n === 2.5 ? [1330, 565] : n === 3.5 ? [1330, 1330, 565] : ALTURAS[Math.min(n, 6)], capa = Math.floor(n) - 1; // 2.5: marco institucional abierto de frente
     capas.forEach(function (c, i) {
       c.y0 = c.y; c.o0 = c.o;
       c.y1 = i < alt.length ? alt[i] : FUERA;
-      c.o1 = i < alt.length && !(n === 2.5 && i === 0) && !(n === 3 && i < 2) ? 1 : 0;
+      c.o1 = i < alt.length && !(n === 2.5 && i === 0) && !(n === 3.5 && i < 2) ? 1 : 0;
       c.g.classList.toggle('activa', i === capa);
       c.nombre.classList.toggle('nombre-activo', i === capa);
     });
     svg.classList.toggle('completa', n >= 6);
-    var n0 = nuc, n1 = n >= 6 ? 1 : 0, a0 = abierto, a1 = n === 2.5 ? 1 : 0, p0 = abiertoP, p1 = n === 3 ? 1 : 0, t0 = performance.now(), dur = quieto() ? 1 : a0 === a1 && p0 === p1 ? 750 : 1150;
-    svg.classList.toggle('proceso-abierto', n === 3); escena.classList.toggle('con-proceso', n === 3); seccion.closest('.lectura').classList.toggle('ancho', n === 3 && !celular.matches);
+    var n0 = nuc, n1 = n >= 6 ? 1 : 0, a0 = abierto, a1 = n === 2.5 ? 1 : 0, p0 = abiertoP, p1 = n === 3.5 ? 1 : 0, t0 = performance.now(), dur = quieto() ? 1 : a0 === a1 && p0 === p1 ? 750 : 1150;
+    svg.classList.toggle('proceso-abierto', n === 3.5); escena.classList.toggle('con-proceso', n === 3.5); seccion.closest('.lectura').classList.toggle('ancho', n === 3.5 && !celular.matches);
     svg.classList.toggle('abierta', n === 2.5);
     cancelAnimationFrame(anim);
     (function cuadro(t) {
@@ -431,16 +444,20 @@
     var t = proceso.g.querySelector('.proc-cabeza'), h = document.querySelector('.paso[data-paso="4"] h3'), m = svg.getScreenCTM();
     if (!t || !h || !m || !m.a) return;
     var c = getComputedStyle(h); t.style.fontSize = (parseFloat(c.fontSize) / m.a).toFixed(1) + 'px'; t.style.fontFamily = c.fontFamily; t.style.fontStyle = c.fontStyle; t.style.fontWeight = c.fontWeight;
+    // y queda en el margen izquierdo del sitio, el mismo de la barra de abajo
+    var bl = document.getElementById('bLectura'), P = proceso.g.getScreenCTM() || m, dx = bl ? (bl.getBoundingClientRect().left - (P.e + P.a * proceso.X)) / P.a : 0;
+    if (isFinite(dx)) proceso.g.querySelector('.proc-encabezado').setAttribute('transform', 'translate(' + Math.min(0, dx).toFixed(1) + ' 0)');
   }
   function recorrer() {
     titular();
     var p = document.querySelector('.paso[data-foco="proceso"]'), t = 0;
-    if (p && proceso.sobra && !celular.matches) { var r = p.getBoundingClientRect(); t = Math.max(0, Math.min(1, (innerHeight * .4 - r.top) / Math.max(1, r.height - innerHeight))); }
+    if (p && proceso.sobra && !celular.matches) { var r = p.getBoundingClientRect(); t = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight))); }
     proceso.g.setAttribute('transform', t ? 'translate(0 ' + (-proceso.sobra * t).toFixed(1) + ')' : '');
   }
   function pedir() { if (!pedido) pedido = requestAnimationFrame(leer); }
   window.addEventListener('scroll', pedir, { passive: true });
   window.addEventListener('resize', pedir);
+  escena.closest('.carto, .panel-carto') && document.querySelector('.carto').addEventListener('transitionend', function () { if (proceso) titular(); });
   celular.addEventListener('change', function () { rehacerProceso(); ubicar(); });
   ubicar();
   // el pechakucha toma prestada la escena y la devuelve al salir
