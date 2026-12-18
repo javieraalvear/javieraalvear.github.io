@@ -151,7 +151,7 @@ ul.lista [data-uni] { padding-block: 1.1rem; } ul.lista [data-uni] strong { font
 .carto .proc-titulo { font: 26px var(--display); fill: #fff; }
 .carto .proc-nombre { font: 23px var(--display); fill: #fff; stroke-width: 0; }
 .carto .proc-texto { font: 19px var(--texto); fill: #c4c4bf; stroke-width: 0; }
-.carto .proc-pc { font: 18px var(--texto); fill: var(--gris); stroke-width: 0; }
+.carto .proc-pc { font: 19px var(--texto); fill: var(--gris); stroke-width: 0; }
 .carto .proc-op { font: 19px var(--texto); fill: #fff; stroke-width: 0; }
 .carto .proc-lit { font: italic 17px var(--texto); fill: var(--gris); stroke-width: 0; }
 .carto .destacado .proc-lit { fill: #44443f; }
@@ -174,9 +174,9 @@ ul.lista [data-uni] { padding-block: 1.1rem; } ul.lista [data-uni] strong { font
 .proc-ver { position: absolute; z-index: 2; right: var(--pad); bottom: 1.4rem; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font: var(--t-etiqueta) var(--etiqueta); color: var(--gris); opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
 .con-proceso .proc-ver { opacity: 1; visibility: visible; transition-delay: .5s, 0s; }
 .proc-ver { background: #000; box-shadow: 0 0 1.5rem 1.2rem #000; }
-.proc-ver button { display: flex; align-items: center; gap: .5em; padding: .4rem 0; }
-.proc-ver button::before { content: ""; width: .8em; height: .8em; border: 1px solid currentColor; border-radius: 50%; }
-.proc-ver button[aria-pressed="true"] { color: #fff; } .proc-ver button[aria-pressed="true"]::before { background: currentColor; }
+.proc-ver button { display: flex; align-items: center; gap: .6em; padding: .4rem 0; cursor: pointer; }
+.proc-ver button::before { content: ""; flex: none; width: 2.1em; height: 1.1em; border: 1px solid currentColor; border-radius: 1em; background: radial-gradient(circle at .55em 50%, currentColor .32em, transparent .36em); transition: background-position .3s var(--ease), background-color .3s; background-repeat: no-repeat; background-size: 100% 100%; }
+.proc-ver button[aria-pressed="true"] { color: #fff; } .proc-ver button[aria-pressed="true"]::before { background-color: #fff; background-image: radial-gradient(circle at 1.55em 50%, #000 .32em, transparent .36em); }
 .lam .proc-ver { display: none; }
 /* riesgos: cada etapa late en color de alerta, con un desfase por etapa y por capa */
 .con-riesgos .etapa, .con-riesgos .etapa :is(circle:not([fill="transparent"]), path) { fill: var(--alerta); }
@@ -470,4 +470,8 @@ body.pk { overflow: hidden; }
   .lam .ciclo svg { max-height: 62vh; } .lam:has(.ciclo) .entrada { font-size: 1.3rem; margin-bottom: 1rem; }
   .lam__c { margin: 0; padding: 2rem 0; } .lam__c:has(> .frase:only-child) { margin: auto 0; }
 }
-}
+
+/* 03 Proceso: énfasis de medIAG en la etapa 02 */
+.proc-col.enfasis .proc-marco { stroke: var(--alerta); stroke-dasharray: none; stroke-width: 1.5; }
+.carto .proc-enfasis { font: 15px var(--etiqueta); fill: var(--alerta); letter-spacing: .06em; stroke-width: 0; }
+.con-etapa .proc-col.enfasis:not(.resalta) { opacity: .7; }

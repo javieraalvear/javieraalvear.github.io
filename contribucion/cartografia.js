@@ -170,31 +170,35 @@
     capa.insertBefore(f, capa.querySelector('.nodo'));
     var cc = Math.floor(W / (ancho ? 10.5 : 9.6)), ct = Math.floor(W / 8.4);
     // título y correcciones docentes: texto suelto, unido a cada etapa con líneas punteadas
-    el('text', { x: X, y: -408, 'class': 'proc-cabeza' }, f).textContent = '03 Proceso';
-    el('text', { x: X, y: -378, 'class': 'proc-texto' }, f).textContent = 'Etapas proyectuales y procesos cognitivos';
-    var cor = el('g', { 'class': 'proc-correcciones' + (VER.correcciones ? '' : ' apagada') }, f), cx = X + AN / 2 + (ancho ? 160 : 120);
+    el('text', { x: X, y: -404, 'class': 'proc-cabeza' }, f).textContent = '03 Proceso';
+    el('text', { x: X, y: -374, 'class': 'proc-texto' }, f).textContent = 'Etapas proyectuales y procesos cognitivos';
+    var ley = el('text', { x: X, y: -346, 'class': 'proc-pc' }, f); ley.textContent = 'Proceso cognitivo'; conEstrella(ley, f, X, -346);
+    var cor = el('g', { 'class': 'proc-correcciones' + (VER.correcciones ? '' : ' apagada') }, f);
+    var lc = partir('Abren preguntas, tensionan el proyecto, apoyan elecciones, conducen y acompañan el proceso proyectual', ancho ? 62 : 44);
+    var cx = X + AN - Math.max.apply(null, lc.map(function (t) { return t.length; })) * 4.6, cy = -390 + (lc.length - 1) * 22;
     el('text', { x: cx, y: -414, 'text-anchor': 'middle', 'class': 'proc-titulo' }, cor).textContent = 'Correcciones docentes';
-    el('text', { x: cx, y: -390, 'text-anchor': 'middle', 'class': 'proc-texto' }, cor).textContent = 'Abren preguntas, tensionan el proyecto, apoyan elecciones';
+    lc.forEach(function (t, i) { el('text', { x: cx, y: -390 + i * 22, 'text-anchor': 'middle', 'class': 'proc-texto' }, cor).textContent = t; });
     PROCESO.forEach(function (et, k) {
-      var x0 = X + k * (A + sep), cg = el('g', { 'class': 'proc-col' }, f); cols.push(cg);
-      el('path', { d: 'M' + cx + ' -375C' + cx + ' -350 ' + (x0 + A / 2) + ' -365 ' + (x0 + A / 2) + ' -335', 'class': 'proc-linea vuelta' }, cor);
+      var x0 = X + k * (A + sep), cg = el('g', { 'class': 'proc-col' + (k === 1 ? ' enfasis' : '') }, f); cols.push(cg);
+      el('path', { d: 'M' + cx + ' ' + (cy + 14) + 'C' + cx + ' ' + (cy + 34) + ' ' + (x0 + A / 2) + ' -365 ' + (x0 + A / 2) + ' -335', 'class': 'proc-linea vuelta' }, cor);
       marcos.push(el('rect', { x: x0, y: -330, width: A, height: 773, 'class': 'proc-marco' }, cg));
+      if (k === 1) el('text', { x: x0 + A - 12, y: -312, 'text-anchor': 'end', 'class': 'proc-enfasis' }, cg).textContent = 'medIAG';
       el('text', { x: x0 + A / 2, y: -298, 'text-anchor': 'middle', 'class': 'proc-titulo' }, cg).textContent = et[0];
       el('text', { x: x0 + A / 2, y: -274, 'text-anchor': 'middle', 'class': 'proc-texto' }, cg).textContent = et[1];
       var pasos = et[2].map(function (p) {
-        var l = [[partir(p[0], cc), 'proc-nombre', 24, 1], [partir(p[1], ct), 'proc-texto', 21, VER.desc], [partir(p[2], ct - 3), 'proc-pc', 20, VER.pc]], l2 = LECTURA2[p[0].split(' ')[0]];
+        var l = [[partir(p[0], cc), 'proc-nombre', 28, 1], [partir(p[1], ct), 'proc-texto', 24, VER.desc], [partir(p[2], ct - 3), 'proc-pc', 23, VER.pc]], l2 = LECTURA2[p[0].split(' ')[0]];
         if (l2) {
-          l.push([partir(l2[0], ct), 'proc-op', 21, VER.lectura]);
-          l2[1].forEach(function (c) { l.push([partir(c[0] + ' (' + c[1] + ')', ct), 'proc-lit', 20, VER.lectura]); });
+          l.push([partir(l2[0], ct), 'proc-op', 24, VER.lectura]);
+          l2[1].forEach(function (c) { l.push([partir(c[0] + ' (' + c[1] + ')', ct), 'proc-lit', 22, VER.lectura]); });
         }
-        return { p: p, l: l, oculto: l.filter(function (x) { return !x[3]; }), h: 22 + l.reduce(function (s, x) { return s + (x[3] ? x[0].length * x[2] : 0); }, 0) };
+        return { p: p, l: l, oculto: l.filter(function (x) { return !x[3]; }), h: 22 + l.reduce(function (s, x) { return s + (x[3] ? x[0].length * x[2] + 8 : 0); }, -8) };
       });
       var total = pasos.reduce(function (s, x) { return s + x.h; }, 0), hueco = Math.max(16, Math.min(40, (680 - total) / Math.max(1, pasos.length - 1))), y = -240;
       pasos.forEach(function (q, j) {
         var b = { x: x0 + (A - W) / 2, y: y, w: W, h: q.h }, g = el('g', { 'class': 'proc-caja' + (q.p[3] ? ' destacado' : '') }, cg);
         el('rect', { x: b.x, y: b.y, width: W, height: q.h }, g);
-        var ty = b.y + 11;
-        q.l.forEach(function (x) { if (x[3]) x[0].forEach(function (t, i) { ty += x[2]; var tx = el('text', { x: b.x + W / 2, y: ty - 5, 'text-anchor': 'middle', 'class': x[1] }, g); tx.textContent = t; if (x[1] === 'proc-pc' && !i) conEstrella(tx, g, b.x + W / 2, ty - 5, true); }); });
+        var ty = b.y + 12, n = 0;
+        q.l.forEach(function (x) { if (x[3] && n++) ty += 8; if (x[3]) x[0].forEach(function (t, i) { ty += x[2]; var tx = el('text', { x: b.x + W / 2, y: ty - 6, 'text-anchor': 'middle', 'class': x[1] }, g); tx.textContent = t; if (x[1] === 'proc-pc' && !i) conEstrella(tx, g, b.x + W / 2, ty - 6, true); }); });
         caja[q.p[0].split(' ')[0]] = b;
         if (q.oculto.length) { g.addEventListener('pointerenter', function () { detalle(q, b, k); }); g.addEventListener('pointerleave', function () { detalle(null); }); }
         if (j) flecha(cg, 'M' + (b.x + W / 2) + ' ' + (y - hueco) + 'V' + (y - 2), b.x + W / 2, y - 2, 90);
@@ -423,7 +427,13 @@
     enfocar(m, id); recorrer();
     pasos.forEach(function (p) { p.classList.toggle('leyendo', p === leido); });
   }
+  function titular() {
+    var t = proceso.g.querySelector('.proc-cabeza'), h = document.querySelector('.paso[data-paso="4"] h3'), m = svg.getScreenCTM();
+    if (!t || !h || !m || !m.a) return;
+    var c = getComputedStyle(h); t.style.fontSize = (parseFloat(c.fontSize) / m.a).toFixed(1) + 'px'; t.style.fontFamily = c.fontFamily; t.style.fontStyle = c.fontStyle; t.style.fontWeight = c.fontWeight;
+  }
   function recorrer() {
+    titular();
     var p = document.querySelector('.paso[data-foco="proceso"]'), t = 0;
     if (p && proceso.sobra && !celular.matches) { var r = p.getBoundingClientRect(); t = Math.max(0, Math.min(1, (innerHeight * .4 - r.top) / Math.max(1, r.height - innerHeight))); }
     proceso.g.setAttribute('transform', t ? 'translate(0 ' + (-proceso.sobra * t).toFixed(1) + ')' : '');
