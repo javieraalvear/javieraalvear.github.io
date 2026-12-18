@@ -143,7 +143,41 @@ ul.lista [data-uni] { padding-block: 1.1rem; } ul.lista [data-uni] strong { font
 .abierta .actual { scale: 1; } .abierta .actual .uni-n { font-size: 44px; } .abierta .actual .uni-c { font-size: 23px; fill: #fff; } .abierta .actual .uni-c.alerta { fill: var(--alerta); }
 .union { fill: none; stroke: var(--gris); stroke-width: 1.2; transition: stroke-width .3s; } .union--aut { stroke: var(--alerta); } .union--cit { stroke-dasharray: 9 6; } .union--ver { stroke-dasharray: 2 6; }
 .union.resalta { stroke-width: 3; } .con-foco .union:not(.resalta) { stroke-opacity: .15; }
-.abierta .nodo.actual ~ .nodo { opacity: 1; } .con-foco.abierta .nodo:not(.resalta) { opacity: .3; } .abierta .capa__nombre, .abierta .lazos { visibility: hidden; }
+.abierta .nodo.actual ~ .nodo { opacity: 1; } .con-foco.abierta .nodo:not(.resalta) { opacity: .3; } .abierta .capa__nombre, .abierta .lazos, .proceso-abierto .capa__nombre, .proceso-abierto .lazos { visibility: hidden; }
+/* 03 Proceso de frente */
+.proceso-frente rect { fill: #000; stroke: var(--gris); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.proceso-frente .proc-marco { fill: rgba(255, 255, 255, .03); stroke: var(--borde); }
+.carto .proc-cabeza { font: 34px var(--display); fill: #fff; }
+.carto .proc-titulo { font: 26px var(--display); fill: #fff; }
+.carto .proc-nombre { font: 23px var(--display); fill: #fff; stroke-width: 0; }
+.carto .proc-texto { font: 19px var(--texto); fill: #c4c4bf; stroke-width: 0; }
+.carto .proc-pc { font: 18px var(--texto); fill: var(--gris); stroke-width: 0; }
+.carto .proc-op { font: 19px var(--texto); fill: #fff; stroke-width: 0; }
+.carto .proc-lit { font: italic 17px var(--texto); fill: var(--gris); stroke-width: 0; }
+.carto .destacado .proc-lit { fill: #44443f; }
+.proc-estrella { fill: var(--gris); stroke: none; } .destacado .proc-estrella { fill: #44443f; } .proc-ficha .proc-estrella { fill: var(--gris); }
+.proc-registro .proc-linea { stroke: var(--gris); }
+.proc-caja.destacado rect { fill: var(--tinta); stroke: var(--tinta); stroke-dasharray: none; }
+.carto .destacado text { fill: #000; } .carto .destacado .proc-pc { fill: #44443f; }
+.proc-caja { cursor: default; } .proc-caja:hover rect { stroke: #fff; stroke-dasharray: none; }
+.proc-linea { fill: none; stroke: var(--tinta); stroke-width: 1.3; } .proc-punta { fill: none; stroke: var(--tinta); stroke-width: 1.5; }
+.proc-linea.vuelta { stroke-dasharray: 4 4; animation: fluir 1.4s linear infinite; }
+.proc-correcciones .proc-linea { stroke: var(--gris); }
+.proc-correcciones, .proc-vueltas, .proc-registro { transition: opacity .3s; } .apagada { display: none; }
+.proc-ficha { pointer-events: none; } .proc-ficha rect { fill: #0b0b0a; stroke: #fff; stroke-dasharray: none; }
+.proc-col { transition: opacity .3s; } .con-etapa .proc-col:not(.resalta) { opacity: .45; } .proc-col.resalta .proc-marco { stroke: #fff; stroke-dasharray: none; }
+/* paso 3: el esquema ocupa también la columna izquierda */
+.lectura--carto .carto { transition: left .9s var(--ease); }
+.lectura--carto.ancho .panel-carto { overflow: visible; z-index: 3; }
+.lectura--carto.ancho .carto { left: calc(-38 / 62 * 100%); background: #000; }
+.paso--ancho { min-height: 190vh; }
+.proc-ver { position: absolute; z-index: 2; right: var(--pad); bottom: 1.4rem; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font: var(--t-etiqueta) var(--etiqueta); color: var(--gris); opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
+.con-proceso .proc-ver { opacity: 1; visibility: visible; transition-delay: .5s, 0s; }
+.proc-ver { background: #000; box-shadow: 0 0 1.5rem 1.2rem #000; }
+.proc-ver button { display: flex; align-items: center; gap: .5em; padding: .4rem 0; }
+.proc-ver button::before { content: ""; width: .8em; height: .8em; border: 1px solid currentColor; border-radius: 50%; }
+.proc-ver button[aria-pressed="true"] { color: #fff; } .proc-ver button[aria-pressed="true"]::before { background: currentColor; }
+.lam .proc-ver { display: none; }
 /* riesgos: cada etapa late en color de alerta, con un desfase por etapa y por capa */
 .con-riesgos .etapa, .con-riesgos .etapa :is(circle:not([fill="transparent"]), path) { fill: var(--alerta); }
 .con-riesgos .lazos .cono.etapa { fill: var(--alerta); fill-opacity: .3; }
@@ -401,7 +435,8 @@ body.pk { overflow: hidden; }
   .carto text { font-size: 32px; stroke-width: 7px; }
   .carto .capa__nombre { font-size: 22px; }
   .carto .evid__t { display: none; }
-  .carto .evid__n { font-size: 64px; } .carto .uni-iso { font-size: 34px; }
+  .carto .evid__n { font-size: 64px; } .carto .proc-nombre { font-size: 25px; }
+  .proc-ver { left: 0; right: 0; top: 0; bottom: auto; box-shadow: none; padding: 0 var(--pad); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 1rem; font-size: .62rem; white-space: nowrap; } .paso--ancho { min-height: 70vh; } .carto .uni-iso { font-size: 34px; }
   .carto .eje-t { font-size: 46px; } .carto .uni-n { font-size: 42px; } .carto .uni-c { display: none; } .abierta .actual .uni-c { display: block; font-size: 34px; } .abierta .actual .uni-c + .uni-c { transform: translateY(12px); }
   .tema__nombre { transform: none !important; opacity: 1 !important; }
   .delega { margin: 1rem 0 4rem; padding-left: 4.5rem; } .delega h3, .delega .clave { margin-left: -4.5rem; } .delega .linea { gap: .8rem; }
