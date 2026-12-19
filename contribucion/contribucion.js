@@ -113,7 +113,14 @@
         fig.append(im); if (conImg.dataset.pie) fig.append(crear('span', 'ref__meta', conImg.dataset.pie));
         var lf = crear('li'); lf.append(fig); t.lista.prepend(lf);
       }
-      if (!t.refs.length && !conImg) { var v = crear('li'); v.append(crear('div', 'ref ref--vacia', 'Aún sin referencias')); t.lista.append(v); }
+      // concepto del prototipo: su captura va grande en el texto (figure.gran); en el mapa queda lo que muestra y el enlace
+      var conPie = !conImg && marcas.find(function (m) { return m.dataset.tema === nombre && m.dataset.pie; });
+      if (conPie) {
+        var ap = crear('a', 'ref'); ap.href = conPie.dataset.enlace || '#'; ap.target = '_blank'; ap.rel = 'noopener';
+        ap.append(crear('span', 'ref__titulo', conPie.dataset.pie), crear('span', 'ref__meta', 'Abrir el prototipo'));
+        var lp = crear('li'); lp.append(ap); t.lista.prepend(lp);
+      }
+      if (!t.refs.length && !conImg && !conPie) { var v = crear('li'); v.append(crear('div', 'ref ref--vacia', 'Aún sin referencias')); t.lista.append(v); }
       t.el.append(t.boton, t.lista);
       cont.append(t.el);
       activarBoton(t, nombre);
@@ -290,8 +297,10 @@
     while (trazos.length > usados) trazos.pop().remove();
   }
 
+  var figuras = Array.from(lect.querySelectorAll('figure.gran'));
   function pintar() {
     marcas.forEach(function (m) { m.classList.toggle('activo', m === marcaActiva && !celular.matches); });
+    figuras.forEach(function (f) { f.classList.toggle('activo', f.dataset.tema === temaActivo); });
     temas.forEach(function (t, nombre) { t.el.classList.toggle('activo', nombre === temaActivo); });
   }
 
@@ -301,8 +310,19 @@
     marcas.forEach(function (m) { var z = zona(m), d = Math.max(z[0] - meta, meta - z[1], 0); if (d < dist) { dist = d; mejor = m; } });
     if (mejor !== marcaActiva) { marcaActiva = mejor; temaActivo = mejor && mejor.dataset.tema; pintar(); }
     dibujar(ahora);
+    deslizar();
     // sigue moviéndose mientras el mapa está a la vista
     if (aLaVista && enMapa() && !quieto() && !document.body.classList.contains('pk')) pedir();
+  }
+  // las capturas grandes corren más rápido que el texto: pasan por encima de él en los bordes de la pantalla
+  // y se apartan de la línea de lectura, así la frase que se lee nunca queda tapada
+  function deslizar() {
+    var q = quieto() || celular.matches;
+    figuras.forEach(function (f) {
+      var r = f.getBoundingClientRect(), k = +(f.dataset.vel || .3);
+      var y = q || r.bottom < -innerHeight || r.top > 2 * innerHeight ? 0 : ((r.top + r.bottom) / 2 - innerHeight * LINEA) * k;
+      f.style.setProperty('--py', y.toFixed(1) + 'px');
+    });
   }
   function pedir() { if (!cuadro) cuadro = requestAnimationFrame(actualizar); }
   if (window.IntersectionObserver) new IntersectionObserver(function (e) { aLaVista = e[e.length - 1].isIntersecting; if (aLaVista) pedir(); }).observe(mapa);

@@ -539,3 +539,32 @@ body.pk { overflow: hidden; }
 a.ref--img:hover, a.ref--img:focus-visible { background: none; color: inherit; }
 a.ref--img:hover .ref__meta, a.ref--img:focus-visible .ref__meta { color: var(--tinta); }
 @media (min-width: 901px) { .mapa:not(.lista) .refs:has(.ref--img) { left: 44%; } }
+
+/* ---------- módulo 2: capacidades numeradas y capturas grandes que pasan sobre el texto ---------- */
+.lectura--m2 .ensayo { position: relative; z-index: 4; }
+.lectura--m2 p[data-cap] { position: relative; margin-top: 4.5em; }
+.lectura--m2 p[data-cap]::before { content: attr(data-num); display: block; font: 400 clamp(4rem, 7.5vw, 11rem)/.8 var(--display); letter-spacing: -.02em; }
+.lectura--m2 p[data-cap]::after { content: attr(data-cap); position: absolute; top: .4em; left: calc(clamp(4rem, 7.5vw, 11rem) * 1.25); font: var(--t-etiqueta) var(--etiqueta); letter-spacing: .12em; text-transform: uppercase; color: var(--gris); }
+.gran { max-width: none; margin: 0; position: relative; z-index: 2; pointer-events: none; }
+.gran a { display: block; pointer-events: auto; translate: 0 var(--py, 0); will-change: translate; }
+.gran img { display: block; width: 100%; height: auto; background: #000; outline: 1px solid rgba(239, 239, 235, .14); box-shadow: 0 2.5rem 5rem #000; transition: filter .6s; filter: brightness(.82); }
+.gran.activo img, .gran a:hover img, .gran a:focus-visible img { filter: none; }
+@media (min-width: 901px) {
+  .gran--d { width: 74vw; margin: -2rem 0 -2rem 6vw; }
+  .gran-par { position: relative; max-width: none; height: 50vw; margin: -2rem 0 -2rem; }
+  .gran-par .gran { position: absolute; }
+  .gran--a { width: 46vw; left: -4vw; top: 0; }
+  .gran--b { width: 44vw; left: 30vw; top: 17vw; z-index: 3; }
+  .gran--c { width: 68vw; margin: -2rem 0 -2rem 14vw; }
+}
+@media (max-width: 900px) {
+  .gran, .gran-par { margin: 2.5rem calc(var(--pad) * -1); }
+  .gran-par .gran { margin: 0; } .gran-par .gran + .gran { width: 82%; margin: -12% 0 0 18%; }
+  .lectura--m2 p[data-cap]::after { left: 5.2rem; }
+}
+/* el mapa del módulo 2 flota sobre las capturas: los conceptos y sus fuentes se leen encima de ellas */
+@media (min-width: 901px) {
+  .lectura--m2 .mapa { z-index: 5; pointer-events: none; }
+  .lectura--m2 .mapa button, .lectura--m2 .mapa .ref, .lectura--m2 .mapa.lista { pointer-events: auto; }
+  .lectura--m2 .tema__nombre { text-shadow: 0 0 6px #000, 0 0 14px #000; }
+}

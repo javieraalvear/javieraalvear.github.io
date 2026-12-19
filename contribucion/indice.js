@@ -39,7 +39,7 @@
   function el(tag, at, padre) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (padre) padre.append(e); return e; }
 
   function ordenar(W, H) {
-    var s = 13; function azar() { s = (s * 16807) % 2147483647; return s / 2147483647; } // misma semilla: el mapa siempre queda igual
+    var s = 3; function azar() { s = (s * 16807) % 2147483647; return s / 2147483647; } // misma semilla: el mapa siempre queda igual
     var esc = Math.max(1, Math.min(1.7, W / 1440)), T = { sec: 21, con: 16.5, tema: 14.5, uni: 12.5, ref: 11.5 };
     nodos.forEach(function (n) {
       n.g = n.v.size; n.f = (T[n.tipo] + (n.tipo === 'con' ? Math.min(5, n.g * .25) : 0)) * esc; n.r = ({ sec: 9, con: 7, tema: 6, uni: 4, ref: 3 }[n.tipo] + Math.min(9, n.g * .45)) * esc;
