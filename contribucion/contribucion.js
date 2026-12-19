@@ -1,15 +1,9 @@
 /* Contribución — conecta las frases del ensayo con las referencias.
    Las referencias se editan en referencias.csv, sin tocar este archivo. */
 (function () {
-  var mapa = document.querySelector('.mapa');
-  var cont = mapa.querySelector('.temas');
-  var svg = mapa.querySelector('.hilos');
-  var hilo = document.querySelector('.hilo path');
-  var vista = mapa.querySelector('.vista');
-  var marcas = Array.from(document.querySelectorAll('mark[data-tema]'));
   var celular = window.matchMedia('(max-width: 900px)');
   var LINEA = 0.42; // altura de la pantalla donde una frase se activa
-  var temas = new Map(), marcaActiva = null, temaActivo = null, cuadro = 0;
+  var capaHilo = document.querySelector('.hilo');
 
   function leerCsv(texto) {
     var filas = [], fila = [], campo = '', comillas = false;
@@ -74,15 +68,26 @@
     ol.after(boton, mas);
   }
 
+  /* ---------- un mapa por lectura: el módulo 1 y el módulo 2 tienen cada uno el suyo ---------- */
+  function Mapa(mapa, datos) {
+  var cont = mapa.querySelector('.temas');
+  var svg = mapa.querySelector('.hilos');
+  var lect = mapa.closest('.lectura');
+  var hilo = capaHilo.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'path'));
+  var vista = mapa.querySelector('.vista');
+  var marcas = Array.from(lect.querySelectorAll('mark[data-tema]'));
+  var propios = new Set(marcas.map(function (m) { return m.dataset.tema; }));
+  var temas = new Map(), marcaActiva = null, temaActivo = null, cuadro = 0;
+
   function construir(datos) {
     cont.textContent = '';
-    bibliografia(datos);
-    window.referencias = datos;
     datos.forEach(function (d) {
-      if (d.tema[0] === '@') return; // solo bibliografía: @Nombre de la sección donde se cita
+      if (d.tema[0] === '@' || !propios.has(d.tema)) return; // solo bibliografía (@Sección) o tema de otro módulo
       if (!temas.has(d.tema)) temas.set(d.tema, { refs: [] });
       if (d.titulo) temas.get(d.tema).refs.push(d);
     });
+    // temas que solo llevan una imagen, sin fila en referencias.csv
+    marcas.forEach(function (m) { if (!temas.has(m.dataset.tema)) temas.set(m.dataset.tema, { refs: [] }); });
     var i = 0;
     temas.forEach(function (t, nombre) {
       t.el = crear('section', 'tema');
@@ -101,7 +106,14 @@
         if (r.nota) a.append(crear('span', 'ref__meta ref__nota', r.nota));
         var li = crear('li'); li.append(a); t.lista.append(li);
       });
-      if (!t.refs.length) { var v = crear('li'); v.append(crear('div', 'ref ref--vacia', 'Aún sin referencias')); t.lista.append(v); }
+      var conImg = marcas.find(function (m) { return m.dataset.tema === nombre && m.dataset.img; });
+      if (conImg) {
+        var fig = crear('a', 'ref ref--img'); fig.href = conImg.dataset.enlace || conImg.dataset.img; fig.target = '_blank'; fig.rel = 'noopener';
+        var im = crear('img'); im.src = conImg.dataset.img; im.alt = conImg.dataset.alt || ''; im.loading = 'lazy'; im.width = 1600; im.height = 1000;
+        fig.append(im); if (conImg.dataset.pie) fig.append(crear('span', 'ref__meta', conImg.dataset.pie));
+        var lf = crear('li'); lf.append(fig); t.lista.prepend(lf);
+      }
+      if (!t.refs.length && !conImg) { var v = crear('li'); v.append(crear('div', 'ref ref--vacia', 'Aún sin referencias')); t.lista.append(v); }
       t.el.append(t.boton, t.lista);
       cont.append(t.el);
       activarBoton(t, nombre);
@@ -162,7 +174,7 @@
   var SITIOS = [[0, .04, 0], [1, .13, .17], [2, .03, .3], [3, .36, .41], [3.5, .6, .43]]; // [distancia en la lectura, x, separación vertical del centro]
   var trazos = [], usados = 0, aLaVista = true, antes = 0, scrollAntes = window.scrollY, viento = 0;
   // "Dónde se delega": en computador vive en el mapa; en celular vuelve a su lugar en el texto
-  var bloque = document.querySelector('.delega'), sitioBloque = document.createComment('delega'), finRamas = document.querySelector('[data-fin-ramas]');
+  var bloque = lect.querySelector('.delega'), sitioBloque = document.createComment('delega'), finRamas = lect.querySelector('[data-fin-ramas]');
   if (bloque) bloque.before(sitioBloque);
   function ubicar() { if (!bloque) return; if (celular.matches) sitioBloque.after(bloque); else mapa.append(bloque); }
   celular.addEventListener('change', function () { ubicar(); medir(); pedir(); });
@@ -307,7 +319,16 @@
   window.addEventListener('resize', function () { medir(); pintar(); pedir(); });
   if (document.fonts) document.fonts.ready.then(function () { medir(); pedir(); });
 
+  construir(datos);
+  }
+
+  function iniciar(datos) {
+    bibliografia(datos);
+    window.referencias = datos;
+    document.querySelectorAll('.lectura > .mapa').forEach(function (m) { Mapa(m, datos); });
+  }
+
   fetch('referencias.csv').then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-    .then(function (t) { construir(leerCsv(t)); })
-    .catch(function (e) { console.error(e); cont.textContent = ''; cont.append(crear('p', 'aviso', 'No se pudieron cargar las referencias.')); });
+    .then(function (t) { iniciar(leerCsv(t)); })
+    .catch(function (e) { console.error(e); document.querySelectorAll('.mapa .temas').forEach(function (c) { c.textContent = ''; c.append(crear('p', 'aviso', 'No se pudieron cargar las referencias.')); }); });
 })();

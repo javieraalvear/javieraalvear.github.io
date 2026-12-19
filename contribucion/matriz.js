@@ -45,7 +45,7 @@
     ['prototipo', [2020, 210], 'prueba', 'Prototipo', '8 puntos críticos: Lectura entre líneas, Enmarque, Investigación, Ideación, representación, Decisión, Fundamentación. Foco en el punto de Investigación.', 'der', 26],
     ['q3', [1930, 920], 'pregunta', '', '¿se sostiene sin la herramienta?', 'der'],
     ['verificacion', [1640, 1110], 'persona', 'Verificación', 'Por etapas y en diversos avances de la carrera', 'izq'],
-    ['juicio', [1880, 1100], 'persona', 'Juicio externo', '¿explica 4 de 5 decisiones? (VA1)', 'abajo'],
+    ['juicio', [1880, 1100], 'persona', 'Juicio externo', '¿explica 4 de 5 decisiones?', 'abajo'],
     ['grupo', [2170, 1100], 'persona', 'Grupo de comparación', '10 a 12 estudiantes sin medIAG', 'abajo']
   ];
   // los ocho puntos críticos, en columna a la derecha
@@ -86,6 +86,17 @@
     ['q3', 'desarrollo', '', 'duda', 0]
   ];
   var ZONAS = [['Contexto', 70, 250], ['Núcleo del sistema', 700, 205], ['Evidencia', 70, 1230], ['Propuesta', 1290, 290], ['Prototipo y prueba', 1800, 60]];
+  // orden de lectura: cada paso enciende sus nodos; el número va en el esquema, en [x, y]
+  var ORDEN = [
+    ['Contexto', ['tres4', 'q1', 'encargo', 'docente', 'plazos', 'companeros'], [440, 70]],
+    ['Situación', ['situacion', 'decide', 'encargo'], [585, 420]],
+    ['Consecuencias', ['referentes', 'sinrastro', 'defensa', 'situacion'], [440, 740]],
+    ['Evidencia', ['fijacion', 'parecidas', 'autoria', 'taller'], [300, 1110]],
+    ['Transformación', ['rastro', 'escuela', 'datos', 'decide', 'situacion'], [1290, 225]],
+    ['medIAG', ['mediag', 'iag', 'iagext', 'procedencia', 'q2', 'modelo', 'comite', 'ti'], [1200, 650]],
+    ['Prototipo', ['desarrollo', 'criterio', 'prototipo', 'mediag', 'p1.2', 'p2.2', 'p2.3', 'p3.1', 'p3.2', 'p3.5', 'p4.1', 'p4.2'], [1720, 290]],
+    ['Prueba', ['desarrollo', 'verificacion', 'juicio', 'grupo', 'q3'], [1560, 1050]]
+  ];
   var NUCLEO = { x: 700, y: 480, r: 255 };
   var VISTA = '20 30 2620 1230';
 
@@ -166,6 +177,35 @@
       if (l[2]) { o.guia = el('path', { id: 'mz' + n + 'g' + i, 'class': 'mz-guia' }, g); var t = el('text', { 'class': 'mz-rotulo', dy: -7 }, g); o.tp = el('textPath', { href: '#mz' + n + 'g' + i, startOffset: '50%', 'text-anchor': 'middle' }, t); o.tp.textContent = l[2]; }
       a.cerca.add(b.id); b.cerca.add(a.id); lazos.push(o);
     });
+    // números del orden de lectura
+    var go = el('g', { 'class': 'mz-orden-n' }, svg), marcasOrden = ORDEN.map(function (o, i) {
+      var g = el('g', { transform: 'translate(' + o[2][0] + ' ' + o[2][1] + ')', 'class': 'mz-num' }, go);
+      el('circle', { r: 24 }, g); el('text', { 'text-anchor': 'middle', y: 10, 'font-size': 28 }, g).textContent = i + 1;
+      return g;
+    });
+    var actual = -1, botones = [];
+    function paso(i) {
+      actual = i;
+      svg.classList.toggle('con-orden', i >= 0);
+      var ver = i >= 0 ? new Set(ORDEN[i][1]) : null;
+      for (var k in nodos) nodos[k].g.classList.toggle('apagado', !!ver && !ver.has(k));
+      lazos.forEach(function (o) { o.g.classList.toggle('apagado', !!ver && !(ver.has(o.a.id) && ver.has(o.b.id))); });
+      marcasOrden.forEach(function (g, j) { g.classList.toggle('activo', j === i); g.classList.toggle('leido', i >= 0 && j < i); });
+      botones.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i); });
+      if (i >= 0 && caja.scrollWidth > caja.clientWidth + 4) { var m = svg.getScreenCTM(); if (m) caja.scrollTo({ left: Math.max(0, caja.scrollLeft + (ORDEN[i][2][0] * m.a + m.e) - caja.getBoundingClientRect().left - 30), behavior: 'smooth' }); }
+    }
+    var nav = document.createElement('ol'); nav.className = 'mz-orden'; nav.setAttribute('aria-label', 'Orden de lectura');
+    ORDEN.forEach(function (o, i) {
+      var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button';
+      b.innerHTML = '<span>' + (i + 1) + '</span> ' + o[0]; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () { paso(actual === i ? -1 : i); });
+      li.append(b); nav.append(li); botones.push(b);
+    });
+    var todo = document.createElement('li'), bt = document.createElement('button'); bt.type = 'button'; bt.className = 'mz-todo'; bt.textContent = 'Ver todo';
+    bt.addEventListener('click', function () { paso(-1); }); todo.append(bt); nav.append(todo);
+    caja.before(nav);
+    marcasOrden.forEach(function (g, i) { g.addEventListener('click', function () { paso(actual === i ? -1 : i); }); });
+
     // texto para lectores de pantalla
     titulo.textContent = 'Matriz de contribución. ' + LAZOS.filter(function (l) { return nodos[l[0]] && nodos[l[1]]; }).map(function (l) { return nodos[l[0]].nombre + (l[2] ? ' ' + l[2] + ' ' : ' → ') + nodos[l[1]].nombre; }).join('. ') + '.';
 
@@ -185,6 +225,7 @@
     trazarTodo();
 
     function enfocar(id) {
+      if (!id && actual >= 0) { ficha(null); return paso(actual); }
       svg.classList.toggle('con-foco', !!id);
       var ver = id ? nodos[id].cerca : null;
       for (var k in nodos) nodos[k].g.classList.toggle('apagado', !!id && !ver.has(k));
@@ -227,7 +268,7 @@
         if (movido) enfocar(null);
       }); });
     }
-    svg.addEventListener('pointerdown', function (e) { if (!e.target.closest('.mz-n')) enfocar(null); });
+    svg.addEventListener('pointerdown', function (e) { if (!e.target.closest('.mz-n, .mz-num')) enfocar(null); });
   }
   montar.n = 0;
 

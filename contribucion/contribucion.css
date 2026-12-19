@@ -38,6 +38,7 @@ h3 { font: 400 1.35em/1.2 var(--display); }
 .ensayo { padding: 14vh clamp(1.5rem, 3vw, 5rem) 45vh var(--pad); }
 .ensayo > * { max-width: 36em; }
 .ensayo p { margin-bottom: 1.5em; }
+.ensayo > ul { list-style: "–  "; padding-left: 1.4em; margin-bottom: 1.5em; } .ensayo > ul li { margin-bottom: .7em; padding-left: .2em; }
 .titulo { font: 400 var(--t-titulo)/1.08 var(--display); text-wrap: balance; }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 blockquote { margin: 0 0 3.5rem; font: 400 1.75em/1.3 var(--display); color: var(--gris); }
@@ -47,7 +48,7 @@ mark:hover { text-decoration-color: var(--tinta); }
 mark.activo { background: var(--tinta); color: #000; text-decoration-color: transparent; padding: .06em .15em; margin: 0 -.15em; }
 .pendiente { border: 1px dashed var(--borde); padding: .8em 1em; color: var(--gris); }
 
-.mapa { position: sticky; top: 0; height: calc(100vh - var(--barra)); min-height: 560px; border-left: 1px solid var(--linea); overflow: hidden; }
+.mapa { position: sticky; top: 0; height: calc(100vh - var(--barra)); min-height: 560px; overflow: hidden; }
 .hilos, .hilo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hilo { position: fixed; z-index: 3; }
 .hilos path, .hilo path { fill: none; stroke: var(--tinta); stroke-width: 1.3; stroke-dasharray: 2 5; animation: fluir 1.4s linear infinite; }
@@ -119,10 +120,10 @@ ul.lista [data-uni] { padding-block: 1.1rem; } ul.lista [data-uni] strong { font
 .paso dl { margin-bottom: 1.5rem; font-size: .94em; line-height: 1.45; }
 .paso dt { color: #fff; } .paso dd { margin-bottom: 1rem; color: var(--gris); }
 
-.lectura--carto { grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); border-top: 1px solid var(--linea); }
+.lectura--carto { grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); }
 .lectura--carto .ensayo { padding-top: 0; padding-bottom: 10vh; }
 .lectura--carto .capas { margin: 0; padding-top: 14vh; }
-.panel-carto { position: sticky; top: 0; height: calc(100vh - var(--barra)); min-height: 560px; border-left: 1px solid var(--linea); overflow: hidden; }
+.panel-carto { position: sticky; top: 0; height: calc(100vh - var(--barra)); min-height: 560px; overflow: hidden; }
 .carto { position: absolute; inset: 0; }
 .carto svg { overflow: visible; display: block; width: 100%; height: 100%; padding: 1rem; }
 .carto text { font: 400 20px var(--display); fill: var(--tinta); paint-order: stroke; stroke: #000; stroke-width: 5px; stroke-linejoin: round; }
@@ -227,7 +228,7 @@ ul.lista [data-uni] { padding-block: 1.1rem; } ul.lista [data-uni] strong { font
 .con-evidencia [data-id="estudiante"] text { font-size: 30px; transform: translateY(-12px); }
 
 /* ---------- bandas ---------- */
-.banda { padding: 16vh var(--pad); border-top: 1px solid var(--linea); }
+.banda { padding: 16vh var(--pad); }
 .banda > .titulo { margin-bottom: 4.5rem; }
 .banda--frase { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
 .frase { max-width: 27em; font: 400 var(--t-frase)/1.2 var(--display); color: var(--gris); }
@@ -321,7 +322,7 @@ ul.lista [data-uni] { padding-block: 1.1rem; } ul.lista [data-uni] strong { font
 .ciclo .con-foco .apagado { opacity: .1; }
 .ciclo + .cajas { margin-top: 3rem; }
 
-.cierre { border-top: 1px solid var(--linea); padding-bottom: 8rem; }
+.cierre { padding-bottom: 8rem; }
 .cierre p:not(.cover-title) { max-width: 46em; margin-top: 1.6rem; color: #c4c4bf; text-shadow: 0 0 6px #000, 0 0 12px #000; }
 
 /* ---------- conceptos conectados ---------- */
@@ -379,13 +380,22 @@ li.on .con, button.resalta .con { text-decoration-color: currentColor; }
 .mz-ficha { pointer-events: none; } .mz-ficha rect { fill: #0b0b0a; stroke: var(--borde); }
 .mz-ficha text { font: 21px var(--texto); fill: #c4c4bf; } .mz-estrella { fill: var(--tinta); } .mz-f-pc { fill: #fff; } .mz-f-lit { font-style: italic; fill: var(--gris); }
 .mz-desliza { display: none; }
-.desenlaces__t { margin: 4rem 0 1.5rem; }
-.desenlaces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin: 0; padding: 0; list-style: none; }
-.desenlaces li { padding-top: 1rem; border-top: 1px solid var(--borde); }
-.desenlaces b { display: block; margin-bottom: .6rem; font: var(--t-etiqueta) var(--etiqueta); color: var(--gris); font-weight: 400; }
-.desenlaces h4 { margin: 0 0 .5rem; font: 400 1.2em/1.25 var(--display); }
-.desenlaces p { color: var(--gris); }
-.lam .red-matriz { margin: 0; } .lam .red-matriz svg { max-height: 70vh; }
+/* orden de lectura de la matriz */
+.mz-orden { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: 0 0 1.2rem; padding: 0; list-style: none; font: var(--t-etiqueta)/1.4 var(--etiqueta); }
+.mz-orden button { display: flex; align-items: center; gap: .55em; padding: .3rem 0; color: var(--gris); transition: color .2s; }
+.mz-orden button span { display: inline-grid; place-items: center; width: 1.9em; height: 1.9em; border: 1px solid var(--borde); border-radius: 50%; transition: background-color .2s, color .2s; }
+.mz-orden button:hover, .mz-orden button[aria-pressed="true"] { color: var(--tinta); }
+.mz-orden button[aria-pressed="true"] span { background: var(--tinta); border-color: var(--tinta); color: #000; }
+.mz-orden .mz-todo { text-decoration: underline; text-underline-offset: .35em; }
+.mz-num { cursor: pointer; }
+.mz-num circle { fill: #000; stroke: var(--borde); stroke-width: 1.5; transition: fill .3s, stroke .3s; }
+.mz-num text { font-family: var(--etiqueta); fill: var(--gris); transition: fill .3s; }
+.mz-num:hover circle, .mz-num.leido circle { stroke: var(--tinta); } .mz-num:hover text, .mz-num.leido text { fill: var(--tinta); }
+.mz-num.activo circle { fill: var(--tinta); stroke: var(--tinta); } .mz-num.activo text { fill: #000; }
+.mz-n, .mz-l { transition: opacity .45s; }
+.con-orden .mz-n.apagado, .con-orden .mz-l.apagado { opacity: .1; }
+.con-orden .mz-l:not(.apagado) .mz-trazo, .con-orden .mz-l:not(.apagado) .mz-punta { stroke: var(--tinta); }
+.lam .red-matriz { margin: 0; } .lam .red-matriz svg { max-height: 62vh; } .lam .mz-orden { margin-bottom: .4rem; }
 
 /* ---------- referencias ---------- */
 .biblio { columns: 2; column-gap: clamp(2rem, 6vw, 9rem); padding: 0; list-style: none; font-size: .88em; line-height: 1.45; color: #c4c4bf; }
@@ -436,6 +446,7 @@ body.pk { overflow: hidden; }
 .lam[hidden], #pk[hidden] { display: none; }
 .lam__t { margin: 0; font: 400 var(--t-titulo)/1.08 var(--display); }
 .lam__c { margin: auto 0; width: 100%; padding: 2vh 0; }
+.lam__c--img { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 3vh; height: 100%; min-height: 0; padding: 3vh 0 0; } .lam__c--img img { width: 100%; height: 100%; min-height: 0; object-fit: contain; object-position: left center; }
 .lam .frase { max-width: 24em; font-size: clamp(1.9rem, 3.8vw, 6.4rem); }
 .lam--cover { justify-content: center; }
 .cover-lam { margin: 0; font: 400 clamp(5.4rem, 10.44vw, 18rem)/1 var(--display); }
@@ -473,14 +484,13 @@ body.pk { overflow: hidden; }
 /* ---------- celular ---------- */
 @media (max-width: 900px) {
   .red-matriz { overflow-x: auto; overscroll-behavior-x: contain; } .red-matriz svg { width: 1500px; max-width: none; max-height: none; }
-  .desenlaces { grid-template-columns: 1fr; gap: 1.5rem; }
-  .mz-desliza { display: block; margin-top: .8rem; font: var(--t-etiqueta) var(--etiqueta); color: var(--gris); }
+    .mz-desliza { display: block; margin-top: .8rem; font: var(--t-etiqueta) var(--etiqueta); color: var(--gris); }
   .cover-title { font-size: 23vw; }
   .lectura, .lectura--carto { display: block; }
   .panel-carto { display: none; }
   .ensayo { padding: 5rem var(--pad) 3rem; }
   .capas__cuerpo { margin: 0 calc(var(--pad) * -1); }
-  .carto { position: sticky; inset: auto; top: 0; height: 46vh; height: 46svh; background: #000; border-bottom: 1px solid var(--linea); }
+  .carto { position: sticky; inset: auto; top: 0; height: 46vh; height: 46svh; background: #000; }
   .carto svg { padding: .5rem; }
   .carto text { font-size: 32px; stroke-width: 7px; }
   .carto .capa__nombre { font-size: 22px; }
@@ -495,7 +505,7 @@ body.pk { overflow: hidden; }
   .carto .vacio text { font-size: 20px; }
   .capa__nombre:not(.nombre-activo), .carto .nodo tspan + tspan { display: none; }
   .paso { min-height: 62vh; padding: 3rem var(--pad) 2rem; }
-  .mapa { position: static; height: auto; border: 0; border-top: 1px solid var(--linea); }
+  .mapa { position: static; height: auto; border: 0; }
   .vista, .hilo, .hilos { display: none; }
   .temas { padding: 3rem var(--pad); }
   .tema { margin-bottom: 2.5rem; scroll-margin-top: 1.5rem; }
@@ -509,6 +519,7 @@ body.pk { overflow: hidden; }
   #ficha, #ficha.izq { left: 0; right: 0; bottom: var(--barra); width: 100%; max-height: 42vh; border-width: 1px 0 0; }
   :root { --barra: 3rem; }
   #barra { grid-template-columns: auto auto; justify-content: space-between; gap: .8em; font-size: .72rem; }
+  .lam .mz-orden { gap: .1rem .9rem; font-size: .62rem; } .lam .mz-orden button { padding: .15rem 0; }
   #barra > div { gap: .75em; } .pk #barra { font-size: .68rem; gap: .5em; padding: 0 .9rem; } #barra .barra__pos, #barra #bMotion { display: none; }
   #bAntes, #bLuego { min-width: 1.8rem; } #cuenta { min-width: 0; }
   .biblio { columns: 1; }
@@ -521,3 +532,10 @@ body.pk { overflow: hidden; }
 .proc-col.enfasis .proc-eje, .proc-col.enfasis .proc-etapa { stroke: var(--alerta); stroke-width: 1.6; } .carto .proc-col.enfasis .proc-num { fill: var(--alerta); }
 .carto .proc-enfasis { font: 15px var(--etiqueta); fill: var(--alerta); letter-spacing: .06em; stroke-width: 0; }
 .con-etapa .proc-col.enfasis:not(.resalta) { opacity: .7; }
+/* imágenes del prototipo en el mapa del módulo 2 */
+.ref--img { padding: 0; border: 0; background: none; }
+.ref--img img { display: block; width: 100%; height: auto; }
+.ref--img .ref__meta { display: block; padding: .6rem 0 0; }
+a.ref--img:hover, a.ref--img:focus-visible { background: none; color: inherit; }
+a.ref--img:hover .ref__meta, a.ref--img:focus-visible .ref__meta { color: var(--tinta); }
+@media (min-width: 901px) { .mapa:not(.lista) .refs:has(.ref--img) { left: 44%; } }

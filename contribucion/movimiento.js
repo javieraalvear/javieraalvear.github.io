@@ -206,6 +206,7 @@
   function corte(dir) {
     if (!motion || performance.now() - ultimo < 900) return;
     ultimo = performance.now(); hebras.agitar();
+    return; // sin líneas al cambiar de sección o de lámina: solo se agitan las hebras
     var f = 0;
     (function cuadro() {
       cg.clearRect(0, 0, cc.width, cc.height);
