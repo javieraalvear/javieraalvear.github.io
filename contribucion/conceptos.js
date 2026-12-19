@@ -21,7 +21,8 @@
     ['Registro del proceso', /registr[a-záéíóú]+|evidencia(?= \w|$)|seguimiento|versiones/i, [], ''],
     ['Archivo', /\barchivo\b/i, [], ''],
     ['Preguntar', /preguntas/i, [], ''],
-    ['Mercado', /mercado(?: laboral)?/i, [], 'Enseñanza del diseño']
+    ['Mercado', /mercado(?: laboral)?/i, [], 'Enseñanza del diseño'],
+    ['Universidades en Chile', /sistema universitario|universidades(?: chilenas| en Chile)?/i, [], 'Universidades en Chile']
   ].map(function (c, i) { return { id: 'c' + i, nombre: c[0], re: c[1], nodos: c[2], tema: c[3], usos: [] }; });
   var UNIS = {};
   var $$ = function (s, r) { return Array.from((r || document).querySelectorAll(s)); };
@@ -39,7 +40,7 @@
   /* ---------- enlazar el texto ---------- */
   // en cada párrafo se marca solo la primera mención de cada concepto, para no llenar la lectura de subrayados
   $$('.ensayo p, .ensayo blockquote p, .paso dt, .paso dd, .paso ul.lista button, .banda p:not(.fuente):not(.clave), .banda h3, .banda dd, .matriz tbody th, .matriz td, .linea li, .portada__bajada').forEach(function (bloque) {
-    if (bloque.closest('#pk')) return;
+    if (bloque.closest('#pk, .uni-clave')) return;
     var vistos = new Set(), w = document.createTreeWalker(bloque, NodeFilter.SHOW_TEXT), n, textos = [];
     while ((n = w.nextNode())) if (!n.parentElement.closest('a')) textos.push(n);
     textos.forEach(function (t) {
@@ -70,7 +71,9 @@
   });
 
   /* ---------- universidades: cada botón de la cartografía ---------- */
-  $$('[data-uni]').forEach(function (b) { UNIS[b.dataset.nodo] = { nombre: b.querySelector('strong').textContent, boton: b }; });
+  // las universidades se leen en el esquema; en el índice llevan al paso donde se abren los cuadrantes
+  var pasoUnis = document.querySelector('.paso[data-paso="2.5"] h3');
+  if (pasoUnis) (window.unisCarto || []).forEach(function (u) { UNIS[u[0]] = { nombre: u[1], boton: pasoUnis }; });
 
   /* ---------- encender un concepto ---------- */
   function encender(id) {

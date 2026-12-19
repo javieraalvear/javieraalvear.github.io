@@ -25,7 +25,7 @@
     C.lista.forEach(function (c) { if (c.tema) unir(c.id, 't' + c.tema); });
     Object.keys(C.unis).forEach(function (k) {
       var u = C.unis[k];
-      nodo('u' + k, u.nombre, 'uni', function () { C.saltar(u.boton); }); unir('u' + k, 'sCartografía de contribución'); unir('u' + k, 'tUniversidad en Chile');
+      nodo('u' + k, u.nombre, 'uni', function () { C.saltar(u.boton); }); unir('u' + k, 'sCartografía de contribución'); unir('u' + k, 'tUniversidades en Chile');
       u.boton.querySelectorAll('.con').forEach(function (y) { unir('u' + k, y.dataset.c); });
     });
     (window.referencias || []).forEach(function (r) {

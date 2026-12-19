@@ -53,11 +53,19 @@
   var ALTURAS = [null, [560], [760, 400], [850, 720, 350], [900, 790, 680, 310], [935, 835, 735, 635, 285], [945, 795, 645, 495, 345]];
   var CX = 500, RX = 465, RY = 172, FUERA = -80;
   // Marco institucional abierto de frente: x, y de cada universidad en porcentaje del plano, y lo que dice su norma
-  var CUADRO = { x: 120, y: -440, w: 740, h: 890 };
+  var CUADRO = { x: 120, y: -440, w: 740, h: 830 };
+  // [x, y, consecuencia, 1 si es sanción, postura y orientación de la escuela]
   var FRENTE = {
-    pucv: [37, 7, 'Plagio', 1], uch: [22, 19, 'UV: falta de integridad|académica', 1], ubb: [33, 33, 'Por verificar'],
-    udp: [35, 62, 'No indica sanción'], utal: [17, 70, 'Por verificar'], uct: [23, 85, 'Por verificar'],
-    puc: [70, 12, 'Fraude', 1], utfsm: [74, 31, '“Puede afectar la|integridad académica”', 1], uai: [70, 66, 'Infracción grave', 1], udd: [80, 83, 'Infracción académica|grave o reiterada', 1]
+    pucv: [45, 5, 'Plagio', 1, 'Sin citar. Reguladora. Observación y poesía (Alberto Cruz).'],
+    uch: [13, 17, 'UV: falta de integridad|académica', 1, 'UV: presentarlo como propio. UCH: debe declararse en tesis, no indica sanción. UTEM: reglamento en elaboración. Racionalismo e industria.'],
+    ubb: [40, 29, 'Sin documento público|encontrado', 0, 'Materia situada (madera).'],
+    udp: [40, 64, 'No indica sanción', 0, 'Recomienda citar; orienta a docentes. Crítica y cultura visual.'],
+    utal: [12, 71, 'Sin documento público|encontrado', 0, 'Territorio / diseño local.'],
+    uct: [23, 85, 'Sin documento público|encontrado', 0, 'Artesanía.'],
+    puc: [68, 8, 'Fraude', 1, 'Prohibitiva. Diseño integral y estratégico.'],
+    utfsm: [82, 25, '“Puede afectar la|integridad académica”', 1, 'Sin revisión propia ni declaración. Promotora. Tecnocientífica.'],
+    uai: [70, 66, 'Infracción grave', 1, 'Promotora y punitiva. Tecnocientífica comercial.'],
+    udd: [80, 83, 'Infracción académica|grave o reiterada', 1, 'Promotora y punitiva. Mercado e innovación.']
   };
   // quedan unidas las que comparten causal
   // 03 Proceso abierto de frente: etapas, pasos [nombre, qué es, proceso cognitivo, 1 si va destacado]
@@ -79,14 +87,17 @@
     '4.2': ['Formulación discursiva', [['Mejora la redacción, pero no la ganancia de conocimiento ni menos la transferencia', 'Fan, 2025']]]
   };
   // además de bajar dentro de cada etapa: [desde, hasta, 1 si vuelve atrás]
+  window.unisCarto = CAPAS[1].nodos.map(function (n) { return [n.id, n.texto[0]]; }); // el índice las une con la cartografía (conceptos.js)
+  window.procesoDatos = { PROCESO: PROCESO, LECTURA2: LECTURA2 }; // también los usa la matriz de contribución (matriz.js)
   var SALTOS = [['1.2', '2.1'], ['2.3', '2.2', 1], ['3.4', '3.3', 1]];
   var LAMINA = { x: 0, y: -440, w: 1000, h: 885 };
   // qué capas del esquema se ven; el resto aparece al pasar el mouse por cada paso
   var VER = { desc: true, pc: true, lectura: true, vueltas: true, registro: true };
   var CAPAS_VER = [['desc', 'Descripción'], ['lectura', 'Segunda lectura'], ['vueltas', 'Iteraciones'], ['registro', 'Registro del proceso'], ['pc', 'Proceso cognitivo']];
+  function partirUni(t, n) { var out = [], l = ''; t.split(' ').forEach(function (p) { if (l && (l + ' ' + p).length > n) { out.push(l); l = p; } else l = l ? l + ' ' + p : p; }); if (l) out.push(l); return out; }
   var GRUPOS = { aut: ['puc', 'uai', 'udd'], cit: ['uch', 'pucv', 'utfsm', 'udp'], ver: ['ubb', 'utal', 'uct'] };
   // los nombres van fuera de la cuadrícula, en el extremo de cada eje
-  var EJES = [['Normativo', 490, -466, 'middle'], ['Autónomo', 490, 498, 'middle'], ['Bien|común', 104, -5, 'end'], ['Valor de|mercado', 876, -5, 'start']];
+  var EJES = [['Normativo', 490, -466, 'middle'], ['Autónomo', 490, 434, 'middle'], ['Bien|común', 104, -35, 'end'], ['Valor de|mercado', 876, -35, 'start']];
 
   function el(tag, attrs, padre) {
     var e = document.createElementNS(NS, tag);
@@ -118,8 +129,9 @@
       for (var gr in GRUPOS) GRUPOS[gr].slice(1).forEach(function (b, j) { marco.hilos.push({ a: GRUPOS[gr][j], b: b, p: el('path', { 'class': 'union union--' + gr }, g) }); });
       marco.rotulos = EJES.map(function (e) { var t = el('text', { x: e[1], y: e[2], 'text-anchor': e[3], 'class': 'eje-t' }, marco.ejes); e[0].split('|').forEach(function (l, j) { el('tspan', { x: e[1], y: e[2] + j * 42 }, t).textContent = l; }); return t; });
       var v = el('g', { 'class': 'vacio nodo' }, g);
-      el('rect', { x: -38, y: -26, width: 76, height: 52 }, v);
-      el('text', { x: 0, y: 8, 'text-anchor': 'middle' }, v).textContent = '[V]';
+      el('rect', { x: -140, y: -70, width: 280, height: 162 }, v);
+      el('text', { x: 0, y: -34, 'text-anchor': 'middle', 'class': 'vacio-t' }, v).textContent = 'Vacío legal detectado [V]';
+      partirUni('Ninguna política distingue el trabajo proyectual (diseño, moda, arquitectura) de otra producción académica.', 28).forEach(function (l, j) { el('text', { x: 0, y: -2 + j * 22, 'text-anchor': 'middle', 'class': 'vacio-d' }, v).textContent = l; });
       registrar({ id: 'vacio', x: 0.17, y: 0 }, v, i);
       nodos.vacio.g2 = [CUADRO.x + CUADRO.w / 2, CUADRO.y + CUADRO.h / 2];
     }
@@ -137,10 +149,12 @@
       n.texto.forEach(function (l, j) { el('tspan', { x: x, dy: j ? 21 : 0 }, tx).textContent = l; });
       el('circle', { cx: x, cy: y, r: 26, fill: 'transparent' }, ng);
       registrar(n, ng, i);
-      if (fr) { // el nombre, solo con la capa abierta; la consecuencia se lee a la izquierda
+      if (fr) { // nombre, consecuencia y postura, solo con la capa abierta
         var ab = el('g', { 'class': 'de-frente' }, ng), o = nodos[n.id];
         o.g2 = [CUADRO.x + fr[0] / 100 * CUADRO.w, CUADRO.y + fr[1] / 100 * CUADRO.h]; o.iso = tx; o.ab = ab; o.cuad = (fr[0] > 50 ? '1' : '0') + (fr[1] > 50 ? '1' : '0');
         el('text', { x: 0, y: 42, 'text-anchor': 'middle', 'class': 'uni-n' }, ab).textContent = n.texto[0];
+        var yc = 66; fr[2].split('|').forEach(function (l) { el('text', { x: 0, y: yc, 'text-anchor': 'middle', 'class': 'uni-c' + (fr[3] ? ' alerta' : '') }, ab).textContent = l; yc += 22; });
+        partirUni(fr[4], n.id === 'uch' ? 30 : 26).forEach(function (l) { el('text', { x: 0, y: yc, 'text-anchor': 'middle', 'class': 'uni-d' }, ab).textContent = l; yc += 20; });
         if (fr[3]) el('circle', { r: 17, 'class': 'aro' }, ab);
       }
       var et = /^[pid](\d)$/.exec(n.id); if (et) { ng.classList.add('etapa'); ng.style.setProperty('--e', et[1]); ng.style.setProperty('--c', i); }
@@ -257,6 +271,10 @@
   // en pantallas táctiles el dedo no dispara pointerenter: se sigue con elementFromPoint
   botonera.addEventListener('pointermove', function (e) { if (pintando === null || e.pointerType === 'mouse') return; var b = document.elementFromPoint(e.clientX, e.clientY); b = b && b.closest('.proc-ver button'); if (b) poner(b, pintando); });
   escena.append(botonera);
+  var claveUni = document.createElement('div'); claveUni.className = 'uni-clave';
+  claveUni.innerHTML = '<p>Postura ante la IAG: <span><i class="punto lleno"></i>reguladora</span> <span><i class="punto doble"></i>promotora</span> <span><i class="punto cruz"></i>prohibitiva</span> <span><i class="punto medio"></i>promotora y punitiva</span> <span><i class="punto hueco"></i>sin norma vigente o por verificar</span></p>' +
+    '<p>Causal: <span><i class="trazo trazo--aut"></i>sin autorización del docente</span> <span><i class="trazo trazo--cit"></i>sin citar o sin declarar</span> <span><i class="trazo trazo--ver"></i>por verificar</span></p>';
+  escena.append(claveUni);
   function marca(g, x, y, forma) {
     var hueco = forma === 'hueco';
     el('circle', { cx: x, cy: y, r: 10, fill: forma === 'lleno' ? TINTA : '#000', stroke: TINTA, 'stroke-width': 1.5, 'stroke-dasharray': hueco ? '3 3' : 'none' }, g);
@@ -374,7 +392,7 @@
     svg.classList.toggle('completa', n >= 6);
     var n0 = nuc, n1 = n >= 6 ? 1 : 0, a0 = abierto, a1 = n === 2.5 ? 1 : 0, p0 = abiertoP, p1 = n === 3.5 ? 1 : 0, t0 = performance.now(), dur = quieto() ? 1 : a0 === a1 && p0 === p1 ? 750 : 1150;
     svg.classList.toggle('proceso-abierto', n === 3.5); escena.classList.toggle('con-proceso', n === 3.5); seccion.closest('.lectura').classList.toggle('ancho', n === 3.5 && !celular.matches);
-    svg.classList.toggle('abierta', n === 2.5);
+    svg.classList.toggle('abierta', n === 2.5); escena.classList.toggle('con-cuadrantes', n === 2.5);
     cancelAnimationFrame(anim);
     (function cuadro(t) {
       var p = Math.max(0, Math.min(1, (t - t0) / dur)), e = 1 - Math.pow(1 - p, 4);
