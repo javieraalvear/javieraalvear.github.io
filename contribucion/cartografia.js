@@ -92,7 +92,7 @@
   var SALTOS = [['1.2', '2.1'], ['2.3', '2.2', 1], ['3.4', '3.3', 1]];
   var LAMINA = { x: 0, y: -440, w: 1000, h: 885 };
   // qué capas del esquema se ven; el resto aparece al pasar el mouse por cada paso
-  var VER = { desc: true, pc: true, lectura: true, vueltas: true, registro: true };
+  var VER = { desc: false, pc: false, lectura: false, vueltas: false, registro: false };
   var CAPAS_VER = [['desc', 'Descripción'], ['lectura', 'Segunda lectura'], ['vueltas', 'Iteraciones'], ['registro', 'Registro del proceso'], ['pc', 'Proceso cognitivo']];
   function partirUni(t, n) { var out = [], l = ''; t.split(' ').forEach(function (p) { if (l && (l + ' ' + p).length > n) { out.push(l); l = p; } else l = l ? l + ' ' + p : p; }); if (l) out.push(l); return out; }
   var GRUPOS = { aut: ['puc', 'uai', 'udd'], cit: ['uch', 'pucv', 'utfsm', 'udp'], ver: ['ubb', 'utal', 'uct'] };
@@ -129,9 +129,9 @@
       for (var gr in GRUPOS) GRUPOS[gr].slice(1).forEach(function (b, j) { marco.hilos.push({ a: GRUPOS[gr][j], b: b, p: el('path', { 'class': 'union union--' + gr }, g) }); });
       marco.rotulos = EJES.map(function (e) { var t = el('text', { x: e[1], y: e[2], 'text-anchor': e[3], 'class': 'eje-t' }, marco.ejes); e[0].split('|').forEach(function (l, j) { el('tspan', { x: e[1], y: e[2] + j * 42 }, t).textContent = l; }); return t; });
       var v = el('g', { 'class': 'vacio nodo' }, g);
-      el('rect', { x: -140, y: -70, width: 280, height: 162 }, v);
-      el('text', { x: 0, y: -34, 'text-anchor': 'middle', 'class': 'vacio-t' }, v).textContent = 'Vacío legal detectado [V]';
-      partirUni('Ninguna política distingue el trabajo proyectual (diseño, moda, arquitectura) de otra producción académica.', 28).forEach(function (l, j) { el('text', { x: 0, y: -2 + j * 22, 'text-anchor': 'middle', 'class': 'vacio-d' }, v).textContent = l; });
+      el('rect', { x: -140, y: -66, width: 280, height: 128 }, v);
+      el('text', { x: 0, y: -34, 'text-anchor': 'middle', 'class': 'vacio-t' }, v).textContent = 'Vacío legal detectado';
+      partirUni('Ninguna política distingue carreras proyectuales de otra producción académica.', 28).forEach(function (l, j) { el('text', { x: 0, y: -2 + j * 22, 'text-anchor': 'middle', 'class': 'vacio-d' }, v).textContent = l; });
       registrar({ id: 'vacio', x: 0.17, y: 0 }, v, i);
       nodos.vacio.g2 = [CUADRO.x + CUADRO.w / 2, CUADRO.y + CUADRO.h / 2];
     }
@@ -214,7 +214,7 @@
           if (!x[3]) return; if (n++) ty += 6;
           x[0].forEach(function (t, i) { ty += x[2]; el('text', { x: tx, y: ty - 7, 'class': x[1] }, g).textContent = t; if (x[1] === 'proc-pc' && !i) estrella(g, tx - 13, ty - 14); });
         });
-        var ny = y + 14; el('circle', { cx: sx, cy: ny, r: 5.5, 'class': 'proc-punto' }, g); ult = ny;
+        var ny = y + 14; if (p[3]) el('circle', { cx: sx, cy: ny, r: 8, 'class': 'proc-pulso' }, g); el('circle', { cx: sx, cy: ny, r: p[3] ? 8 : 5.5, 'class': 'proc-punto' }, g); ult = ny;
         toque.setAttribute('height', ty - y + 8);
         var b = { x: tx, y: y, w: TW, h: ty - y, nx: sx, ny: ny }; caja[id] = b;
         var oculto = l.filter(function (x) { return !x[3]; });

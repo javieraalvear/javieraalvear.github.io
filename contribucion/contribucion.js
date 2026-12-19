@@ -41,16 +41,37 @@
     return e;
   }
 
+  // bibliografía: las diez destacadas a la vista; el resto, por tipo, al explorar. De más nueva a más antigua.
+  var TIPOS = [['lectura', 'Lecturas', 'Lectura'], ['noticia', 'Noticias', 'Noticia'], ['documento', 'Documentos institucionales', 'Documento institucional']];
   function bibliografia(datos) {
     var ol = document.querySelector('.biblio'), vistos = new Set();
+    var refs = datos.filter(function (d) { return d.titulo && !vistos.has(d.titulo) && vistos.add(d.titulo); })
+      .sort(function (a, b) { return (+b.anio || 0) - (+a.anio || 0) || (a.autor || a.titulo).localeCompare(b.autor || b.titulo, 'es'); });
+    function item(d, etiqueta) {
+      var li = crear('li', '', (d.autor || '') + ' (' + (d.anio || 's. f.') + '). '), t = crear(d.url ? 'a' : 'span', '', d.titulo);
+      if (d.url) { t.href = d.url; t.target = '_blank'; t.rel = 'noopener'; }
+      li.append(t, '.');
+      if (etiqueta) { var tp = TIPOS.find(function (x) { return x[0] === d.tipo; }); if (tp) li.append(crear('span', 'biblio__tipo', tp[2])); }
+      return li;
+    }
     ol.textContent = '';
-    datos.filter(function (d) { return d.titulo && !vistos.has(d.titulo) && vistos.add(d.titulo); })
-      .sort(function (a, b) { return (a.autor || a.titulo).localeCompare(b.autor || b.titulo, 'es'); })
-      .forEach(function (d) {
-        var li = crear('li', '', (d.autor || '') + ' (' + (d.anio || 's. f.') + '). '), t = crear(d.url ? 'a' : 'span', '', d.titulo);
-        if (d.url) { t.href = d.url; t.target = '_blank'; t.rel = 'noopener'; }
-        li.append(t, '.'); ol.append(li);
-      });
+    refs.filter(function (d) { return d.destacada; }).forEach(function (d) { ol.append(item(d, true)); });
+    var resto = refs.filter(function (d) { return !d.destacada; });
+    var viejo = document.querySelector('.biblio-mas'); if (viejo) viejo.remove();
+    var viejoB = document.querySelector('.biblio-ver'); if (viejoB) viejoB.remove();
+    if (!resto.length) return;
+    var boton = crear('button', 'biblio-ver', '+ Explorar más (' + resto.length + ')'), mas = crear('div', 'biblio-mas');
+    boton.type = 'button'; boton.setAttribute('aria-expanded', 'false'); mas.id = 'biblio-mas'; boton.setAttribute('aria-controls', mas.id); mas.hidden = true;
+    TIPOS.forEach(function (tp) {
+      var de = resto.filter(function (d) { return (d.tipo || 'lectura') === tp[0]; }); if (!de.length) return;
+      var lista = crear('ol', 'biblio'); de.forEach(function (d) { lista.append(item(d)); });
+      mas.append(crear('h3', 'biblio__grupo', tp[1]), lista);
+    });
+    boton.addEventListener('click', function () {
+      var abrir = mas.hidden; mas.hidden = !abrir; boton.setAttribute('aria-expanded', abrir);
+      boton.textContent = abrir ? '− Ver menos' : '+ Explorar más (' + resto.length + ')';
+    });
+    ol.after(boton, mas);
   }
 
   function construir(datos) {
