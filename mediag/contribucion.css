@@ -574,3 +574,17 @@ a.ref--img:hover .ref__meta, a.ref--img:focus-visible .ref__meta { color: var(--
 /* cómo se aplica medIAG, bajo las reglas */
 .aplica { max-width: 36em; margin: 3.5rem 0 0; }
 .aplica h3 { margin-bottom: .5rem; }
+
+/* ---------- bitácora de sesiones (index.html) ---------- */
+#barra .barra__modo a { display: flex; align-items: center; height: 100%; color: inherit; text-decoration: none; transition: color .2s; }
+#barra .barra__modo a:hover, #barra .barra__modo a:focus-visible, #barra .barra__modo [aria-current="page"] { color: #fff; }
+#barra .barra__modo [aria-current="page"] { text-decoration: underline; text-underline-offset: .45em; }
+.sesion { margin-bottom: 30vh; }
+.sesion:last-child { margin-bottom: 0; }
+.sesion__cab { margin-bottom: 3rem; }
+.sesion__n { font: 400 clamp(4rem, 7.5vw, 11rem)/.8 var(--display); letter-spacing: -.02em; }
+.sesion__fecha { margin: 1.4rem 0 .9rem; font: var(--t-etiqueta) var(--etiqueta); letter-spacing: .12em; text-transform: uppercase; color: var(--gris); }
+.sesion__t { font: 400 clamp(1.8rem, 2.6vw, 3.4rem)/1.1 var(--display); }
+.sesion .quien { margin: 3rem 0 .8rem; font: var(--t-etiqueta) var(--etiqueta); letter-spacing: .12em; text-transform: uppercase; color: var(--gris); }
+.sesion blockquote { margin-bottom: 2.5rem; }
+.pendientes { list-style: "–  "; padding-left: 1.4em; } .pendientes li { margin-bottom: .7em; padding-left: .2em; }

@@ -39,6 +39,7 @@
   var TIPOS = [['lectura', 'Lecturas', 'Lectura'], ['noticia', 'Noticias', 'Noticia'], ['documento', 'Documentos institucionales', 'Documento institucional']];
   function bibliografia(datos) {
     var ol = document.querySelector('.biblio'), vistos = new Set();
+    if (!ol) return; // la bitácora no lleva bibliografía
     var refs = datos.filter(function (d) { return d.titulo && !vistos.has(d.titulo) && vistos.add(d.titulo); })
       .sort(function (a, b) { return (+b.anio || 0) - (+a.anio || 0) || (a.autor || a.titulo).localeCompare(b.autor || b.titulo, 'es'); });
     function item(d, etiqueta) {
@@ -348,7 +349,8 @@
     document.querySelectorAll('.lectura > .mapa').forEach(function (m) { Mapa(m, datos); });
   }
 
-  fetch('referencias.csv').then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+  // cada página puede tener su propia tabla: <body data-refs="bitacora.csv">
+  fetch(document.body.dataset.refs || 'referencias.csv').then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(function (t) { iniciar(leerCsv(t)); })
     .catch(function (e) { console.error(e); document.querySelectorAll('.mapa .temas').forEach(function (c) { c.textContent = ''; c.append(crear('p', 'aviso', 'No se pudieron cargar las referencias.')); }); });
 })();

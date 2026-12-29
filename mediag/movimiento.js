@@ -81,7 +81,7 @@
   }
 
   /* ---------- entradas al hacer scroll ---------- */
-  todos('.ensayo > p, .ensayo > blockquote, .capas > p').forEach(function (p) { p.classList.add('rise'); });
+  todos('.ensayo > p, .ensayo > blockquote, .capas > p, .sesion > p, .sesion > blockquote, .sesion > ul, .sesion__cab').forEach(function (p) { p.classList.add('rise'); });
   var sueltos = todos('.rise, [data-fx="words"], [data-grupo]').filter(function (e) { return !e.closest('#pk') && (e.hasAttribute('data-grupo') || !e.closest('[data-grupo]')); });
   function piezas(e) { return e.hasAttribute('data-grupo') ? todos('.rise, .draw', e) : [e]; }
   function entrar(e) {
