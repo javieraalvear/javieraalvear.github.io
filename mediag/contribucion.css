@@ -28,6 +28,8 @@ h3 { font: 400 1.35em/1.2 var(--display); }
 .portada__bajada, .portada__autores { text-shadow: 0 0 5px #000, 0 0 10px #000; }
 .cover-title { position: relative; width: max-content; margin: 0; font: 400 clamp(5.4rem, 10.44vw, 18rem)/1 var(--display); white-space: nowrap; }
 .portada__bajada { max-width: 48em; margin-top: 1.4rem; font: var(--t-etiqueta)/1.7 var(--etiqueta); letter-spacing: .05em; color: #c4c4bf; }
+.portada__estado { position: absolute; left: var(--pad); top: 2.4rem; font: var(--t-etiqueta) var(--etiqueta); letter-spacing: .12em; color: var(--gris); text-shadow: 0 0 5px #000, 0 0 10px #000; }
+.portada__estado a { color: var(--tinta); }
 .portada__autores { position: absolute; left: var(--pad); bottom: calc(var(--barra) + 2rem); font: var(--t-etiqueta) var(--etiqueta); letter-spacing: .12em; }
 .band { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
 .cortando .band { opacity: 1; transform: translateX(var(--sx)); }
